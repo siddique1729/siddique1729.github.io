@@ -8,7 +8,24 @@
 <meta content="A research essay by Jawwad Shadman Siddique on sentiment in 3,149 Turkish foreign-policy press statements from 2008 to 2023, presented at SICSS Turkey 2023." name="description"/>
 <link href="styles.css" rel="stylesheet"/>
 <script defer="" src="site.js"></script>
-<link href="../portfolio-essay.css" rel="stylesheet"/><script>try{document.documentElement.dataset.theme=localStorage.getItem("jawwad-portfolio-theme")==="light"?"light":"dark"}catch(e){}</script></head>
+<link href="../portfolio-essay.css" rel="stylesheet"/><script>try{document.documentElement.dataset.theme=localStorage.getItem("jawwad-portfolio-theme")==="light"?"light":"dark"}catch(e){}</script>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="canonical" href="https://www.siddiquejawwad.com/research/policy-sentiment/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jawwad Shadman Siddique">
+<meta property="og:title" content="Reading Policy Outlook Through Sentiment: Complete Research Essay">
+<meta property="og:description" content="A research essay by Jawwad Shadman Siddique on sentiment in 3,149 Turkish foreign-policy press statements from 2008 to 2023, presented at SICSS Turkey 2023.">
+<meta property="og:url" content="https://www.siddiquejawwad.com/research/policy-sentiment/index.html">
+<meta property="og:image" content="https://www.siddiquejawwad.com/img/social/policy-sentiment.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Reading Policy Outlook Through Sentiment: Complete Research Essay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reading Policy Outlook Through Sentiment: Complete Research Essay">
+<meta name="twitter:description" content="A research essay by Jawwad Shadman Siddique on sentiment in 3,149 Turkish foreign-policy press statements from 2008 to 2023, presented at SICSS Turkey 2023.">
+<meta name="twitter:image" content="https://www.siddiquejawwad.com/img/social/policy-sentiment.jpg">
+</head>
 <body>
 <a class="skip-link" href="#essay">Skip to essay</a>
 <header class="topbar">
@@ -36,7 +53,7 @@
 <p class="cover-note">Presented at SICSS Turkey 2023.</p>
 </div>
 <figure class="cover-figure" id="video">
-<video aria-label="Narrated video: Reading Policy Outlook Through Sentiment" controls="" playsinline="" poster="img/poster.jpg" preload="none" src="video.mp4"></video>
+<video aria-label="Narrated video: Reading Policy Outlook Through Sentiment" controls="" playsinline="" poster="img/poster.jpg" preload="none" src="video.mp4" controlslist="nodownload" oncontextmenu="return false;" draggable="false"></video>
 </figure>
 </section><section class="wrap-grid lede" id="essay"><aside class="margin-col"><div class="margin-note"><span class="label">Corpus</span><p>3,149 statements · 16 years · each tagged with the country it concerns.</p></div></aside><div class="content-col"><p class="opening">Every week, a foreign ministry speaks to the world in short official statements: condolences after an attack, a welcome for an agreement, a note on a minister’s visit. Read one at a time, they are routine. Read together, they trace how a state frames the world.</p><p>This project scores the sentiment of 3,149 Turkish foreign-policy press statements from 2008 to 2023, each tagged with the country it concerns, and asks how the tone of policy changes over time and across countries.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/stream.jpg" rel="noopener" target="_blank"><img alt="Statement cards tagged with countries scrolling across the frame." decoding="async" loading="lazy" src="img/stream.jpg"/></a><figcaption><span class="figure-number">Figure 01. </span>Official statements, one country at a time. Excerpts paraphrased for the video.</figcaption></figure></div></section><section class="wrap-grid" id="premise"><aside class="margin-col"><div class="margin-note"><span class="label">Question</span><p>Can the tone of official language serve as a signal of policy outlook?</p></div></aside><div class="content-col"><h2>1. The question</h2><p>Diplomatic language is formulaic by design, which makes changes in it informative. A shift from welcoming to condemning, or from one region to another, can mark a change in how a government sees its environment. The project treats each statement as a small measurement of that outlook and aggregates them by year and by country.</p></div></section><section class="wrap-grid" id="corpus"><aside class="margin-col"><div class="margin-note"><span class="label">Data</span><p>English versions of official statements, with date, region, title and text.</p></div></aside><div class="content-col"><h2>2. The corpus</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/corpus.jpg" rel="noopener" target="_blank"><img alt="The number 3,149 press statements and 16 years, above bars of statements per year from 2008 to 2023." decoding="async" loading="lazy" src="img/corpus.jpg"/></a><figcaption><span class="figure-number">Figure 02. </span>Statements per year. Coverage is fuller from 2012, and 2023 is partial.</figcaption></figure><p>Each record carries a date, a region or country, a title and the statement text. The corpus has about 240 statements a year from 2012 to 2022 and fewer before 2012 and in 2023. Turkey itself is the most frequent tag, followed by Afghanistan, Pakistan, Iraq, Syria and Somalia.</p></div></section><section class="wrap-grid" id="scoring"><aside class="margin-col"><div class="margin-note"><span class="label">Method</span><p>Lexicon-based compound score, −1 to +1.</p></div></aside><div class="content-col"><h2>3. Scoring sentiment</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/scoring.jpg" rel="noopener" target="_blank"><img alt="A sentence with condemn, terrorist and attack highlighted in maroon and welcome, cooperation and partners in bottle green, above a scale from minus one to plus one." decoding="async" loading="lazy" src="img/scoring.jpg"/></a><figcaption><span class="figure-number">Figure 03. </span>Words that pull a statement down or lift it up.</figcaption></figure><p>Each statement is scored with VADER, a lexicon- and rule-based sentiment model, which returns a compound score from −1 (strongly negative) to +1 (strongly positive). A statement counts as negative below −0.05 and positive above +0.05.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import pandas as pd
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer

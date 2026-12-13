@@ -8,7 +8,24 @@
 <meta content="A research essay by Jawwad Shadman Siddique on Decoding Feynman, a cognitive knowledge graph of physics reasoning extracted from the Feynman Lectures on Physics with retrieval-augmented annotation, SPECTER2 embeddings and HDBSCAN clustering." name="description"/>
 <link href="styles.css" rel="stylesheet"/>
 <script defer="" src="site.js"></script>
-<link href="../portfolio-essay.css" rel="stylesheet"/><script>try{document.documentElement.dataset.theme=localStorage.getItem("jawwad-portfolio-theme")==="light"?"light":"dark"}catch(e){}</script></head>
+<link href="../portfolio-essay.css" rel="stylesheet"/><script>try{document.documentElement.dataset.theme=localStorage.getItem("jawwad-portfolio-theme")==="light"?"light":"dark"}catch(e){}</script>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="canonical" href="https://www.siddiquejawwad.com/research/physcog/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jawwad Shadman Siddique">
+<meta property="og:title" content="Decoding Feynman: Complete Research Essay">
+<meta property="og:description" content="A research essay by Jawwad Shadman Siddique on Decoding Feynman, a cognitive knowledge graph of physics reasoning extracted from the Feynman Lectures on Physics with retrieval-augmented annotation, SPECTER2 embeddings and HDBSCAN clustering.">
+<meta property="og:url" content="https://www.siddiquejawwad.com/research/physcog/index.html">
+<meta property="og:image" content="https://www.siddiquejawwad.com/img/social/physcog.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="581">
+<meta property="og:image:alt" content="Decoding Feynman: Complete Research Essay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Decoding Feynman: Complete Research Essay">
+<meta name="twitter:description" content="A research essay by Jawwad Shadman Siddique on Decoding Feynman, a cognitive knowledge graph of physics reasoning extracted from the Feynman Lectures on Physics with retrieval-augmented annotation, SPECTER2 embeddings and HDBSCAN clustering.">
+<meta name="twitter:image" content="https://www.siddiquejawwad.com/img/social/physcog.jpg">
+</head>
 <body>
 <a class="skip-link" href="#essay">Skip to essay</a>
 <header class="topbar">
@@ -36,7 +53,7 @@
 <p class="cover-note">Accepted at the <a href="https://hai.stanford.edu/events/conference-on-physics-and-ai-pai26" rel="noopener" target="_blank">2026 Conference on Physics and AI (PAI26)</a>, hosted by the Center for Decoding the Universe at Stanford. Recipient of a travel grant from the American Physical Society (APS).</p>
 </div>
 <figure class="cover-figure" id="video">
-<video aria-label="Narrated video: Decoding Feynman" controls="" playsinline="" poster="img/poster.jpg" preload="none" src="video.mp4"></video>
+<video aria-label="Narrated video: Decoding Feynman" controls="" playsinline="" poster="img/poster.jpg" preload="none" src="video.mp4" controlslist="nodownload" oncontextmenu="return false;" draggable="false"></video>
 </figure>
 </section><section class="wrap-grid lede" id="essay"><aside class="margin-col"><div class="margin-note"><span class="label">Corpus</span><p>Feynman Lectures on Physics · three volumes · about 800 passages</p></div></aside><div class="content-col"><p class="opening">Physics is usually taught by topic: mechanics, waves, fields, heat and quantum theory. An expert physicist, however, moves between ways of thinking, and those moves cut across the topics. The same habit of pushing a parameter to an extreme, or of asking what stays unchanged, appears in every chapter of a good physics course.</p><p>Those habits are rarely written down as such. They live in how an expert explains, in the questions they ask before calculating, and in the analogies they use to carry an idea from one subject to another. This project asks whether they can be extracted from text, measured and taught.</p><p><strong>Decoding Feynman</strong> treats the Feynman Lectures on Physics as a corpus of expert reasoning. A retrieval-augmented annotation pipeline labels every sentence with a cognitive move type; the retained annotations are embedded with SPECTER2 and clustered with HDBSCAN; clusters that survive split-half replication are characterized from their own passages. The result is a cognitive knowledge graph of 50 reasoning clusters in eight groups, released as PhysCog, an interactive application.</p><p>This article walks through the question, the corpus, the annotation, the clustering, the atlas, the findings, the application and the limits, with the code and mathematics for each step.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/context.jpg" rel="noopener" target="_blank"><img alt="Five physics topics joined by arcs labeled with reasoning modes that cross them: limiting cases, symmetry, superposition, analogy and scale." decoding="async" loading="lazy" src="img/context.jpg"/></a><figcaption><span class="figure-number">Figure 01. </span>Topics, and the thinking between them. Reasoning modes such as limiting cases and symmetry cut across the usual subject boundaries.</figcaption></figure></div></section><section class="wrap-grid" id="premise"><aside class="margin-col"><div class="margin-note"><span class="label">Research question</span><p>Which reasoning moves are portable across physics, and which belong to one domain?</p></div></aside><div class="content-col"><h2>1. Thinking, not topics</h2><p>Every standard physics ontology is organized by subject. That organization says what physicists think about. It says little about how they think, which is what a student most needs to learn and what an AI system that models physics most often lacks.</p><p>I framed the work around four research questions:</p><ul>
 <li><strong>RQ1, annotation.</strong> Can reasoning moves be identified reliably, sentence by sentence, in an expert text?</li>
