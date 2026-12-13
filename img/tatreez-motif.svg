@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" fill="none">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" opacity="0.98">
+    <!-- main vertical composition -->
+    <g transform="translate(18 16)">
+      <!-- top rosette -->
+      <g transform="translate(78 0)">
+        <rect x="24" y="0" width="20" height="20" transform="rotate(45 34 10)" fill="#E8DFCC"/>
+        <rect x="8" y="16" width="20" height="20" transform="rotate(45 18 26)" fill="#5BA5A3"/>
+        <rect x="40" y="16" width="20" height="20" transform="rotate(45 50 26)" fill="#AD463C"/>
+        <rect x="24" y="32" width="20" height="20" transform="rotate(45 34 42)" fill="#315C8A"/>
+      </g>
+
+      <!-- stair diamonds left -->
+      <g transform="translate(0 36)">
+        <rect x="22" y="0" width="24" height="24" transform="rotate(45 34 12)" fill="#315C8A"/>
+        <rect x="46" y="24" width="24" height="24" transform="rotate(45 58 36)" fill="#5BA5A3"/>
+        <rect x="22" y="48" width="24" height="24" transform="rotate(45 34 60)" fill="#E8DFCC"/>
+        <rect x="46" y="72" width="24" height="24" transform="rotate(45 58 84)" fill="#AD463C"/>
+        <rect x="22" y="96" width="24" height="24" transform="rotate(45 34 108)" fill="#5BA5A3"/>
+      </g>
+
+      <!-- stair diamonds right -->
+      <g transform="translate(154 36)">
+        <rect x="22" y="0" width="24" height="24" transform="rotate(45 34 12)" fill="#5BA5A3"/>
+        <rect x="-2" y="24" width="24" height="24" transform="rotate(45 10 36)" fill="#E8DFCC"/>
+        <rect x="22" y="48" width="24" height="24" transform="rotate(45 34 60)" fill="#315C8A"/>
+        <rect x="-2" y="72" width="24" height="24" transform="rotate(45 10 84)" fill="#AD463C"/>
+        <rect x="22" y="96" width="24" height="24" transform="rotate(45 34 108)" fill="#E8DFCC"/>
+      </g>
+
+      <!-- middle cross field -->
+      <g transform="translate(56 74)">
+        <path d="M54 0L66 12L54 24L42 12L54 0Z" fill="#E8DFCC"/>
+        <path d="M30 24L42 36L30 48L18 36L30 24Z" fill="#AD463C"/>
+        <path d="M78 24L90 36L78 48L66 36L78 24Z" fill="#5BA5A3"/>
+        <path d="M54 48L66 60L54 72L42 60L54 48Z" fill="#315C8A"/>
+        <path d="M6 48L18 60L6 72L-6 60L6 48Z" fill="#5BA5A3"/>
+        <path d="M102 48L114 60L102 72L90 60L102 48Z" fill="#AD463C"/>
+        <path d="M30 72L42 84L30 96L18 84L30 72Z" fill="#E8DFCC"/>
+        <path d="M78 72L90 84L78 96L66 84L78 72Z" fill="#E8DFCC"/>
+        <path d="M54 96L66 108L54 120L42 108L54 96Z" fill="#5BA5A3"/>
+      </g>
+
+      <!-- chevrons and weaving marks -->
+      <g transform="translate(76 188)">
+        <path d="M0 6L12 18L24 6" stroke="#AD463C" stroke-width="8" stroke-linecap="square"/>
+        <path d="M28 6L40 18L52 6" stroke="#E8DFCC" stroke-width="8" stroke-linecap="square"/>
+        <path d="M56 6L68 18L80 6" stroke="#5BA5A3" stroke-width="8" stroke-linecap="square"/>
+      </g>
+      <g transform="translate(66 214)">
+        <rect x="16" y="0" width="18" height="18" transform="rotate(45 25 9)" fill="#315C8A"/>
+        <rect x="46" y="0" width="18" height="18" transform="rotate(45 55 9)" fill="#E8DFCC"/>
+        <rect x="76" y="0" width="18" height="18" transform="rotate(45 85 9)" fill="#AD463C"/>
+      </g>
+
+      <!-- lower finial -->
+      <g transform="translate(98 242)">
+        <path d="M22 0L44 22L22 44L0 22L22 0Z" fill="#5BA5A3"/>
+        <path d="M22 10L34 22L22 34L10 22L22 10Z" fill="#08090B" opacity="0.9"/>
+      </g>
+
+      <!-- tiny side accents -->
+      <g opacity="0.82">
+        <path d="M94 56L104 66L94 76L84 66L94 56Z" fill="#E8DFCC"/>
+        <path d="M146 56L156 66L146 76L136 66L146 56Z" fill="#E8DFCC"/>
+        <path d="M88 168L98 178L88 188L78 178L88 168Z" fill="#315C8A"/>
+        <path d="M152 168L162 178L152 188L142 178L152 168Z" fill="#315C8A"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+/* Portfolio navigation only: original research essay styling remains intact. */
+.portfolio-return,.portfolio-end a{color:var(--ink,currentColor);text-decoration:none;font-size:13px;white-space:nowrap;line-height:1.4}
+.portfolio-return:hover,.portfolio-end a:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-end{max-width:1200px;margin:30px auto 65px;padding:22px 24px;border-top:1px solid var(--rule,#888);text-align:center}
+@media(max-width:650px){.portfolio-return{font-size:11px}.top-actions{gap:7px!important;flex-wrap:wrap;justify-content:flex-end}.topbar-inner{flex-wrap:wrap;gap:8px!important}}

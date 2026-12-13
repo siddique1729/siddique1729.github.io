@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Human-AI Hybrid Infrastructure Intelligence: Complete Research Essay</title>
+<meta content="A research essay by Jawwad Shadman Siddique on a human-in-the-loop multimodal AI system that reviews development permits and engineering drawings against city design criteria, built over 65,000+ drawings from 1,500+ project sets." name="description"/>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="site.js"></script>
+<link href="../portfolio-essay.css" rel="stylesheet"/><script>try{document.documentElement.dataset.theme=localStorage.getItem("jawwad-portfolio-theme")==="light"?"light":"dark"}catch(e){}</script></head>
+<body>
+<a class="skip-link" href="#essay">Skip to essay</a>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="identity">
+<span class="name">Jawwad Shadman Siddique</span>
+<span class="slash">/</span>
+<span class="descriptor">infrastructure intelligence</span>
+</div>
+<div class="top-actions"><a class="portfolio-return" href="../../index.html#projects">← All projects</a>
+<div class="menu-wrap">
+<button aria-controls="site-menu" aria-expanded="false" id="menu-toggle" type="button">Menu</button>
+<nav aria-label="Sections" class="site-menu" hidden="" id="site-menu">
+<a href="#video">Video</a><a href="#premise">Question</a><a href="#data">Data</a><a href="#construction">Pipeline</a><a href="#retrieval">Retrieval</a><a href="#criteria">Criteria</a><a href="#detection">Findings</a><a href="#loop">Review loop</a><a href="#limits">Limitations</a>
+</nav>
+</div>
+<button aria-label="Switch to dark theme" id="theme-toggle" type="button">Theme</button>
+</div>
+</div>
+</header>
+<main><section class="cover wrap-wide">
+<div class="cover-meta">
+<h1>Human-AI hybrid infrastructure intelligence</h1>
+<p class="dek">A human-in-the-loop multimodal AI for engineering design review.</p>
+</div>
+<figure class="cover-figure" id="video">
+<video aria-label="Narrated video: Human-AI Hybrid Infrastructure Intelligence" controls="" playsinline="" poster="img/mosaic.jpg" preload="none" src="video.mp4"></video>
+</figure>
+</section><section class="wrap-grid lede" id="essay"><aside class="margin-col"><div class="margin-note"><span class="label">Corpus</span><p>65,000+ construction drawings · 1,500+ development project sets</p></div></aside><div class="content-col"><p class="opening">Before a new subdivision in Texas can be built, an engineer at the city reads its drawings. The question behind that reading is simple to state and slow to answer: will this design move water safely, and does it meet the city's criteria?</p><p>The criteria are written down. The way an experienced reviewer applies them is mostly not. It lives in annotations on a comment template, in the order a reviewer opens sheets, and in which numbers they check against which. This project is an attempt to make that reading process explicit, inspectable and shareable.</p><p>The result is a <strong>human-in-the-loop multimodal AI system for engineering design review</strong>. It ingests plan sets as images, vector geometry and text; indexes them in a shared multimodal space linked to a knowledge graph; compiles the city's review comments into testable criteria; detects the evidence each criterion asks for, such as drainage boundaries; checks numbers across sheets; and drafts findings that an engineer accepts, edits or rejects. The engineer's decisions flow back into the criteria.</p><p>This article walks through the work end to end: the question, the data, the ingestion pipeline, the retrieval models, the criteria, the detection, the cross-sheet checks, the review loop and the limits, with the code and mathematics for each step.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/hook.jpg" rel="noopener" target="_blank"><img alt="Engineering review of development permits covers drainage, grading, erosion control, utilities, floodplain and traffic." decoding="async" loading="lazy" src="img/hook.jpg"/></a><figcaption><span class="figure-number">Figure 01. </span>Engineering review of development permits covers drainage, grading, erosion control, utilities, floodplain and traffic.</figcaption></figure></div></section><section class="wrap-grid" id="premise"><aside class="margin-col"><div class="margin-note"><span class="label">Research question</span><p>Where review can be computed, and where it must stay with the engineer.</p></div></aside><div class="content-col"><h2>1. Review is a reading problem</h2><p>A city's engineering division reviews each development submittal against a comment template. Each comment cites a section of the design manual: comment 17, for example, cites the Drainage and Erosion Control Design Manual (DECM) Sec. 2.1.2 and asks that the drainage report show existing drainage ways, flow directions, floodplain boundaries and proposed drainage.</p><p>The template carries a second layer of knowledge. Next to many comments, reviewers have written short notes in parentheses that say <em>when</em> the comment applies: "(concentrated discharge only; i.e. Channel, pond outlet, etc.)", "(Check plat notes)", "(Commercial)", "(Only if no benchmark is included in the plans)". About one comment in three carries such a note.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/checklist.jpg" rel="noopener" target="_blank"><img alt="The comment template: criteria written with ordinance citations, and conditions recorded only as reviewer annotations in parentheses." decoding="async" loading="lazy" src="img/checklist.jpg"/></a><figcaption><span class="figure-number">Figure 02. </span>The comment template: criteria written with ordinance citations, and conditions recorded only as reviewer annotations in parentheses.</figcaption></figure><p>That conditional knowledge is exactly what an automated reviewer needs, and it is rarely written down anywhere else. It is also what disappears when an experienced reviewer moves on. The project treats both layers, the criterion and its condition, as instructions the system must follow.</p><p>I framed the work around four research questions:</p><ul>
+<li><strong>RQ1, representation.</strong> Can construction drawings be indexed so that image, geometry and text are retrievable together?</li>
+<li><strong>RQ2, instruction.</strong> Can review comments and reviewer annotations be compiled into criteria a model can test and cite?</li>
+<li><strong>RQ3, detection.</strong> Can the system find the evidence a criterion asks for, such as drainage boundaries, on the sheet where it lives?</li>
+<li><strong>RQ4, judgment.</strong> Where should automation stop, and how should an engineer's decision change the next review?</li>
+</ul><p>A note on scope that shapes everything below: the system drafts findings and comment text. It does not approve or deny permits, and it does not replace the engineer of record's judgment.</p></div></section><section class="wrap-grid" id="data"><aside class="margin-col"><div class="margin-note"><span class="label">Unit of analysis</span><p>The sheet, and the region on it that supports a finding.</p></div></aside><div class="content-col"><h2>2. The data</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/counters.jpg" rel="noopener" target="_blank"><img alt="The corpus at a glance: 65,000+ construction drawings from 1,500+ development project sets, each a review record whose rationale was never recorded." decoding="async" loading="lazy" src="img/counters.jpg"/></a><figcaption><span class="figure-number">Figure 03. </span>The corpus at a glance: 65,000+ construction drawings from 1,500+ development project sets, each a review record whose rationale was never recorded.</figcaption></figure><p>The corpus is a collection of development plan sets: civil construction drawings for subdivisions, commercial sites and public infrastructure. A plan set is a multi-page PDF in which every page is a sheet of a known kind: water plans, storm sewer plans and profiles, detention pond plans, drainage area maps, grading plans, roadway plans and profiles, and construction details.</p><p>Three properties of the data turned into design rules:</p><ol>
+<li><strong>Drawings are already vector documents.</strong> Most sheets are exported from CAD, so their lines, arcs, hatches, line widths and dash patterns survive in the PDF. The pipeline keeps that geometry instead of discarding it.</li>
+<li><strong>Meaning is spread across sheets.</strong> A pond's water surface elevation appears in a summary table on one sheet and as a hydraulic grade line on a cross section on another. Retrieval has to work across sheets, not only within them.</li>
+<li><strong>Every finding must point at evidence.</strong> A finding without a sheet and a region is not reviewable, so evidence references are a required field of every model output.</li>
+</ol><div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Value</th>
+<th>Caveat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Construction drawings</td>
+<td>65,000+</td>
+<td>One sheet per PDF page</td>
+</tr>
+<tr>
+<td>Development project sets</td>
+<td>1,500+</td>
+<td>Submittals, including resubmittals</td>
+</tr>
+<tr>
+<td>Sheet types</td>
+<td>7 main classes</td>
+<td>Water, storm, pond, drainage area, grading, roadway, details</td>
+</tr>
+<tr>
+<td>Review template</td>
+<td>30 comments</td>
+<td>Each cites a design manual section</td>
+</tr>
+<tr>
+<td>Annotated comments</td>
+<td>About 1 in 3</td>
+<td>Conditions written in parentheses</td>
+</tr>
+<tr>
+<td>Representations per sheet</td>
+<td>4</td>
+<td>Raster, vector paths, text, embeddings</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="wrap-grid" id="construction"><aside class="margin-col"><div class="margin-note"><span class="label">Provenance</span><p>Every derived record keeps the page, the region and the procedure that produced it.</p></div></aside><div class="content-col"><h2>3. The pipeline: from plan set to multimodal index</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/pipeline.jpg" rel="noopener" target="_blank"><img alt="Six stages, from PDF plan sets to a multimodal index: ingest, rasterize, vectorize, read, classify, embed." decoding="async" loading="lazy" src="img/pipeline.jpg"/></a><figcaption><span class="figure-number">Figure 04. </span>Six stages, from PDF plan sets to a multimodal index: ingest, rasterize, vectorize, read, classify, embed.</figcaption></figure><p>The ingestion pipeline is written in Python and runs in six stages. The core idea is that a drawing is read three ways at once: as an <strong>image</strong> for the visual models, as <strong>geometry</strong> for measurement and detection, and as <strong>text</strong> for labels, stations and callouts. All three stay linked to the same page coordinates.</p><h3>3.1 Ingesting and rasterizing</h3><p>Each plan set is opened with PyMuPDF. Every page is rasterized at 300 dpi for the visual models, and its native vector paths and embedded text are extracted in the same pass.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import fitz  # PyMuPDF
+
+def ingest(pdf_path: str):
+    doc = fitz.open(pdf_path)
+    for pno, page in enumerate(doc):
+        pix = page.get_pixmap(dpi=300)        # raster for the visual models
+        paths = page.get_drawings()           # native vector paths from CAD
+        words = page.get_text("words")        # embedded text, when present
+        yield {"page": pno, "raster": pix, "paths": paths, "words": words,
+               "scale": 300 / 72}             # PDF points to raster pixels
+</code></pre></div><p><em>(Simplified sketch of the loader; the production pipeline also records sheet numbers, title blocks and revision clouds.)</em></p><h3>3.2 Keeping the geometry</h3><p>Each vector path becomes a polyline with its stroke width, dash pattern and layer. Those three attributes carry engineering meaning: a heavy dashed line on a drainage area map is a basin boundary, a thin continuous line is a contour.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/vectorize.jpg" rel="noopener" target="_blank"><img alt="A water plan read as vectors. Water line WA LN F is traced as a polyline, and callout boxes are grouped with their text into structured records." decoding="async" loading="lazy" src="img/vectorize.jpg"/></a><figcaption><span class="figure-number">Figure 05. </span>A water plan read as vectors. Water line WA LN F is traced as a polyline, and callout boxes are grouped with their text into structured records.</figcaption></figure><div class="equation"><pre><code>P = {(xᵢ, yᵢ)}ᵢ₌₀ⁿ ,   w ,   dash ,   layer
+
+keep pᵢ  ⟺  d⊥(pᵢ, p₀pₙ) &gt; ε          (Douglas–Peucker)
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">from shapely.geometry import LineString
+
+def to_polylines(paths, eps=0.5):
+    out = []
+    for p in paths:
+        pts = []
+        for item in p["items"]:
+            if item[0] == "l":                       # straight segment
+                pts += [item[1], item[2]]
+            elif item[0] == "c":                     # Bezier curve: keep endpoints, flatten later
+                pts += [item[1], item[4]]
+        if len(pts) &lt; 2:
+            continue
+        line = LineString([(q.x, q.y) for q in pts]).simplify(eps)   # Douglas-Peucker
+        out.append({"pts": list(line.coords), "width": p.get("width") or 0.0,
+                    "dashes": p.get("dashes"), "layer": p.get("layer"),
+                    "color": p.get("color")})
+    return out
+</code></pre></div><h3>3.3 Reading text and callouts</h3><p>Where text is embedded, it is read directly. Scanned sheets go through OCR (Tesseract, or Azure Document Intelligence for difficult scans). Words are then attached to the closed rectangles drawn around them, which turns a callout such as "34+48.86 WA LN B, 1-F.H. ASSY, 1-8"X6" TEE, M.J." into one structured record, linked to the pipe its leader line touches.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import pytesseract
+from pytesseract import Output
+
+def ocr_words(img, min_conf=60):
+    d = pytesseract.image_to_data(img, config="--psm 11", output_type=Output.DICT)
+    return [(d["text"][i], d["left"][i], d["top"][i], d["width"][i], d["height"][i])
+            for i in range(len(d["text"]))
+            if d["text"][i].strip() and float(d["conf"][i]) &gt; min_conf]
+
+def group_callouts(words, rects, scale):
+    """attach OCR words (raster px) to rectangles drawn on the sheet (PDF points)"""
+    boxes = []
+    for r in rects:
+        inside = [w for w in words
+                  if r.contains(fitz.Point((w[1] + w[3] / 2) / scale, (w[2] + w[4] / 2) / scale))]
+        if inside:
+            inside.sort(key=lambda w: (w[2] // 12, w[1]))          # reading order
+            boxes.append({"rect": tuple(r), "text": " ".join(w[0] for w in inside)})
+    return boxes
+</code></pre></div><h3>3.4 Classifying sheets</h3><p>Sheet type decides which criteria apply, so it is assigned early. A zero-shot pass with OpenCLIP scores each page image against a short description of every sheet class; uncertain pages are sent for labeling.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import open_clip, torch
+
+model, _, preprocess = open_clip.create_model_and_transforms(
+    "ViT-B-32", pretrained="laion2b_s34b_b79k")
+tok = open_clip.get_tokenizer("ViT-B-32")
+
+LABELS = ["water plan", "storm sewer plan and profile", "detention pond plan",
+          "drainage area map", "grading plan", "roadway plan and profile",
+          "construction details"]
+with torch.no_grad():
+    T = model.encode_text(tok([f"an engineering drawing of a {l}" for l in LABELS]))
+    T /= T.norm(dim=-1, keepdim=True)
+
+def classify(img):
+    with torch.no_grad():
+        v = model.encode_image(preprocess(img).unsqueeze(0))
+        v /= v.norm(dim=-1, keepdim=True)
+    p = (100 * v @ T.T).softmax(dim=-1)[0]
+    return LABELS[int(p.argmax())], float(p.max())
+</code></pre></div></div></section><section class="wrap-grid" id="retrieval"><aside class="margin-col"><div class="margin-note"><span class="label">Three encoders</span><p>Image and text · page patches · extracted text</p></div></aside><div class="content-col"><h2>4. Retrieval: three encoders, one ranking</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/embeddings.jpg" rel="noopener" target="_blank"><img alt="OpenCLIP, ColPali and BGE, and the reciprocal rank fusion that merges their ranked lists into one." decoding="async" loading="lazy" src="img/embeddings.jpg"/></a><figcaption><span class="figure-number">Figure 06. </span>OpenCLIP, ColPali and BGE, and the reciprocal rank fusion that merges their ranked lists into one.</figcaption></figure><p>No single encoder reads a construction drawing well. Region crops need a model that relates pictures to words; whole pages need a model that keeps layout; extracted text needs a model tuned for semantic search. The system uses one of each and merges their rankings.</p><h3>4.1 OpenCLIP: image regions and text in one space</h3><p>OpenCLIP maps image regions and text into a shared space. Its space is shaped by a contrastive objective that pulls matching image and text pairs together and pushes the rest of the batch apart, with similarity measured as the cosine ⟨v, t⟩ of normalized embeddings:</p><div class="equation"><pre><code>                 1   N        exp(⟨vᵢ, tᵢ⟩ / τ)
+L_CLIP  =  −  ─── Σ  log ──────────────────────
+                 N  i=1     Σⱼ exp(⟨vᵢ, tⱼ⟩ / τ)
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import torch.nn.functional as F
+
+def clip_loss(v, t, tau=0.07):
+    """symmetric InfoNCE over a batch of matched (image, text) pairs"""
+    v, t = F.normalize(v, dim=-1), F.normalize(t, dim=-1)
+    logits = v @ t.T / tau
+    y = torch.arange(len(v), device=v.device)
+    return (F.cross_entropy(logits, y) + F.cross_entropy(logits.T, y)) / 2
+</code></pre></div><h3>4.2 ColPali and ColQwen: whole pages, late interaction</h3><p>ColPali and ColQwen embed a page image as a grid of patch vectors rather than one vector. A query is scored by <strong>late interaction</strong>: each query token finds its best-matching patch, and those best matches are summed. This keeps the layout of a sheet in play, which matters when the answer is a labeled region.</p><div class="equation"><pre><code>           |q|
+s(q, d) =   Σ    max   qᵢᵀ dⱼ
+           i=1  j≤|d|
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">from colpali_engine.models import ColPali, ColPaliProcessor
+
+cp = ColPali.from_pretrained("vidore/colpali-v1.2", torch_dtype=torch.bfloat16).eval()
+proc = ColPaliProcessor.from_pretrained("vidore/colpali-v1.2")
+
+with torch.no_grad():
+    D = cp(**proc.process_images(pages))                 # (pages, patches, 128)
+    Q = cp(**proc.process_queries(["drainage area map boundary acres"]))
+
+def maxsim(q, d):                                        # q: (Tq, 128), d: (Td, 128)
+    return (q @ d.T).max(dim=1).values.sum()
+
+scores = proc.score_multi_vector(Q, D)                   # same score, batched
+</code></pre></div><h3>4.3 BGE: extracted text</h3><p>BGE embeds the text extracted from each sheet: callouts, notes, table cells and title blocks. Scores are cosine similarities between normalized vectors, stored in a FAISS index for search and in pgvector next to the project records.</p><div class="equation"><pre><code>s(q, d) = (e_q · e_d) / (‖e_q‖ ‖e_d‖)
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import faiss
+from sentence_transformers import SentenceTransformer
+
+bge = SentenceTransformer("BAAI/bge-large-en-v1.5")
+E = bge.encode(chunks, normalize_embeddings=True)          # cosine = inner product
+
+index = faiss.IndexFlatIP(E.shape[1])
+index.add(E)
+scores, ids = index.search(bge.encode([query], normalize_embeddings=True), 50)
+</code></pre></div><h3>4.4 Reciprocal rank fusion</h3><p>The three encoders produce scores on different scales, so they are merged by rank rather than by score. Reciprocal rank fusion rewards a sheet that several encoders place near the top:</p><div class="equation"><pre><code>              Σ          1
+RRF(d) =  r ∈ {clip, col, bge}  ──────────────── ,      k = 60
+                          k + rank_r(d)
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">def rrf(rankings, k=60):
+    score = {}
+    for ranked in rankings:                       # one ranked list per encoder
+        for r, doc in enumerate(ranked, start=1):
+            score[doc] = score.get(doc, 0.0) + 1.0 / (k + r)
+    return sorted(score, key=score.get, reverse=True)
+
+top_k = rrf([clip_ranked, colpali_ranked, bge_ranked])[:8]
+</code></pre></div><div class="explorable">
+<div class="explorable-head split-head">
+<div>
+<p class="kicker">Explorable figure</p>
+<h4>Reciprocal rank fusion</h4>
+</div>
+<div aria-label="Choose the fusion constant" class="button-row" role="group">
+<button aria-pressed="false" class="metric rrfk" data-k="1">k = 1</button>
+<button aria-pressed="false" class="metric rrfk" data-k="10">k = 10</button>
+<button aria-pressed="true" class="metric rrfk active" data-k="60">k = 60</button>
+</div>
+</div>
+<div class="scroll"><table id="rrf-table">
+<thead><tr><th>Sheet</th><th>CLIP</th><th>ColPali</th><th>BGE</th><th>RRF score</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p class="metric-note" id="rrf-note">Example ranked lists from the video; scores update with k.</p>
+</div></div></section><section class="wrap-grid" id="model"><aside class="margin-col"><div class="margin-note"><span class="label">Grounding</span><p>Retrieved evidence is always tied back to a project, a sheet and a criterion.</p></div></aside><div class="content-col"><h2>5. The knowledge graph</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/graph.jpg" rel="noopener" target="_blank"><img alt="Projects link to sheets, sheets to detected elements, and elements to the criteria that govern them. One Cypher query returns every drainage area map in a project with its boundaries." decoding="async" loading="lazy" src="img/graph.jpg"/></a><figcaption><span class="figure-number">Figure 07. </span>Projects link to sheets, sheets to detected elements, and elements to the criteria that govern them. One Cypher query returns every drainage area map in a project with its boundaries.</figcaption></figure><p>Vector search finds similar things. Review also needs exact structure: which sheets belong to which submittal, which elements were detected on which sheet, and which criterion governs each element. That structure lives in a Neo4j knowledge graph, and retrieved evidence is always grounded in it.</p><div class="explorable" id="schema-explorer">
+<div class="explorable-head">
+<p class="kicker">Explorable figure</p>
+<h3>Graph schema and provenance</h3>
+</div>
+<div class="schema-layout">
+<div class="schema-graphic">
+<button aria-pressed="true" class="node selected" data-node="sheet" type="button">Sheet</button>
+<button aria-pressed="false" class="node" data-node="project" type="button">Project</button>
+<button aria-pressed="false" class="node" data-node="criterion" type="button">Criterion</button>
+<button aria-pressed="false" class="node" data-node="ordinance" type="button">Ordinance</button>
+<button aria-pressed="false" class="node" data-node="element" type="button">Element</button>
+<button aria-pressed="false" class="node" data-node="decision" type="button">Decision</button>
+<svg role="presentation" viewbox="0 0 520 320">
+<line x1="255" x2="120" y1="155" y2="80"></line>
+<line x1="255" x2="390" y1="155" y2="80"></line>
+<line x1="255" x2="115" y1="155" y2="240"></line>
+<line x1="255" x2="395" y1="155" y2="240"></line>
+<line class="inferred" x1="255" x2="255" y1="155" y2="30"></line>
+</svg>
+</div>
+<div class="schema-copy">
+<p class="provenance" id="node-provenance">Source record</p>
+<h4 id="node-title">Sheet</h4>
+<p id="node-desc">A sheet is one page of a plan set: its raster, vector paths, text, sheet type and embeddings. Every finding points back to a sheet and a region on it.</p>
+</div>
+</div>
+</div><p>Formally, the review state is a typed graph</p><div class="equation"><pre><code>G = (V, E, τV, τE)
+</code></pre></div><p>where V contains projects, sheets, detected elements, criteria, ordinances and reviewer decisions; E contains relationships such as HAS_SHEET, CONTAINS, GOVERNED_BY and REVISES; and τV and τE assign each node and edge its type. Detected elements are inferred, so they carry the detector, its score and the region it came from.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-cypher">// every drainage area map in a project, with the boundaries detected on it
+MATCH (p:Project {id: $pid})
+      -[:HAS_SHEET]-&gt;(s:Sheet {type: "drainage_area_map"})
+      -[:CONTAINS]-&gt;(b:Boundary)
+RETURN s.id, b.polygon, b.area_ac, b.detector, b.score
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">from neo4j import GraphDatabase
+
+drv = GraphDatabase.driver(URI, auth=AUTH)
+
+def write_sheet(tx, pid, sheet):
+    tx.run("""
+        MERGE (p:Project {id: $pid})
+        MERGE (s:Sheet {id: $sid}) SET s.type = $stype, s.page = $page
+        MERGE (p)-[:HAS_SHEET]-&gt;(s)
+        WITH s
+        UNWIND $elements AS e
+          MERGE (x:Element {id: e.id}) SET x += e.props
+          MERGE (s)-[:CONTAINS]-&gt;(x)
+    """, pid=pid, sid=sheet["id"], stype=sheet["type"], page=sheet["page"],
+         elements=sheet["elements"])
+
+with drv.session() as session:
+    for sheet in sheets:
+        session.execute_write(write_sheet, pid, sheet)
+</code></pre></div></div></section><section class="wrap-grid" id="criteria"><aside class="margin-col"><div class="margin-note"><span class="label">Instructions</span><p>Comments become criteria. Annotations become conditions.</p></div></aside><div class="content-col"><h2>6. Criteria as instructions</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/criteria.jpg" rel="noopener" target="_blank"><img alt="Comment 17 compiled into criterion DR-17, and a reviewer annotation compiled into an explicit condition for DR-18." decoding="async" loading="lazy" src="img/criteria.jpg"/></a><figcaption><span class="figure-number">Figure 08. </span>Comment 17 compiled into criterion DR-17, and a reviewer annotation compiled into an explicit condition for DR-18.</figcaption></figure><p>Each template comment is compiled into a criterion with four parts: its <strong>source</strong> (the ordinance it cites), its <strong>scope</strong> (the sheet types it applies to), the <strong>evidence</strong> it requires, and the <strong>method</strong> used to find that evidence. Reviewer annotations become explicit conditions that decide whether a criterion applies at all. The instructions stay in the language reviewers already use, so a reviewer can read and correct them.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">DR17 = {
+    "id": "DR-17",
+    "source": "DECM Sec. 2.1.2",
+    "applies_to": ["drainage_area_map", "drainage_report"],
+    "evidence": ["existing drainage ways", "flow directions",
+                 "floodplain boundaries", "proposed drainage"],
+    "method": {"vision": ["boundary_linework", "flow_arrows", "floodplain_hatch"],
+               "text": ["basin labels", "acreage"]},
+}
+
+DR18 = {
+    "id": "DR-18",
+    "source": "DECM Sec. 8.1(A)",
+    # compiled from "(concentrated discharge only; i.e. Channel, pond outlet, etc.)"
+    "condition": "outfall.type in {'channel', 'pond_outlet'} and flow.concentrated",
+}
+</code></pre></div><h3>6.1 The model and its output contract</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/model.jpg" rel="noopener" target="_blank"><img alt="An open-weight vision-language model receives the criterion, its conditions and the retrieved evidence, and answers in a fixed JSON schema that cites its sources." decoding="async" loading="lazy" src="img/model.jpg"/></a><figcaption><span class="figure-number">Figure 09. </span>An open-weight vision-language model receives the criterion, its conditions and the retrieved evidence, and answers in a fixed JSON schema that cites its sources.</figcaption></figure><p>An open-weight vision-language model (Qwen2-VL and LLaVA class, with Llama for text-only drafting) receives the criterion, its compiled conditions, the top-k evidence regions from fused retrieval, and the cropped images of those regions. It must answer in a fixed schema:</p><div class="equation"><pre><code>ŷ = argmax_{y ∈ S_JSON}  p_θ(y | c, E_k),      E_k = top-k(RRF)
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">from typing import Literal
+from pydantic import BaseModel
+
+class Evidence(BaseModel):
+    sheet: str
+    region: str
+    bbox: tuple[float, float, float, float] | None = None
+
+class Finding(BaseModel):
+    criterion: str
+    finding: Literal["satisfied", "missing", "conflict", "needs_review"]
+    evidence: list[Evidence]                     # a finding without evidence is rejected
+    rationale: str
+    confidence: float
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">from transformers import Qwen2VLForConditionalGeneration, AutoProcessor
+
+VLM_ID = "Qwen/Qwen2-VL-7B-Instruct"     # representative checkpoint of the model family
+vlm = Qwen2VLForConditionalGeneration.from_pretrained(VLM_ID, torch_dtype="auto",
+                                                      device_map="auto")
+proc = AutoProcessor.from_pretrained(VLM_ID)
+
+def review(criterion, evidence, crops, schema=Finding):
+    msgs = [{"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": [*({"type": "image"} for _ in crops),
+                                         {"type": "text",
+                                          "text": render_prompt(criterion, evidence, schema)}]}]
+    text = proc.apply_chat_template(msgs, add_generation_prompt=True)
+    inputs = proc(text=[text], images=crops, return_tensors="pt").to(vlm.device)
+    out = vlm.generate(**inputs, max_new_tokens=512)
+    raw = proc.batch_decode(out[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0]
+    return schema.model_validate_json(extract_json(raw))   # invalid output is retried
+</code></pre></div></div></section><section class="wrap-grid" id="detection"><aside class="margin-col"><div class="margin-note"><span class="label">Criterion DR-17</span><p>Drainage boundaries, flow directions and floodplain limits.</p></div></aside><div class="content-col"><h2>7. Detection: finding the watershed</h2><p>Criterion DR-17 asks the drainage area map to show existing drainage ways, flow directions and floodplain boundaries. A reviewer answers it by looking: tracing the heavy dashed boundary of the watershed, reading the sub-basin labels, following the arrows to the outfalls. The detection stage does the same work in four steps.</p><h3>7.1 Region proposals</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/yolo.jpg" rel="noopener" target="_blank"><img alt="YOLO proposes basin labels and the floodplain callout; SAM refines a box into a mask." decoding="async" loading="lazy" src="img/yolo.jpg"/></a><figcaption><span class="figure-number">Figure 10. </span>YOLO proposes basin labels and the floodplain callout; SAM refines a box into a mask.</figcaption></figure><p>A YOLO detector proposes symbols and regions: basin labels, outfalls, inlets and floodplain callouts. Overlapping proposals are suppressed by intersection over union, and SAM refines each surviving box into a pixel mask.</p><div class="equation"><pre><code>IoU(A, B) = |A ∩ B| / |A ∪ B|
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">from ultralytics import YOLO
+from segment_anything import sam_model_registry, SamPredictor
+
+det = YOLO("weights/sheet_symbols.pt")   # classes: basin_label, outfall, inlet, floodplain, ...
+res = det.predict(page_img, imgsz=1536, conf=0.25, iou=0.5)[0]   # NMS at IoU 0.5
+
+sam = SamPredictor(sam_model_registry["vit_h"](checkpoint="sam_vit_h.pth"))
+sam.set_image(page_img)
+masks = [sam.predict(box=b.xyxy[0].cpu().numpy(), multimask_output=False)[0][0]
+         for b in res.boxes]
+
+def iou(a, b):
+    x1, y1, x2, y2 = max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0, x2 - x1) * max(0, y2 - y1)
+    return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter)
+</code></pre></div><h3>7.2 Morphological opening</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/opening.jpg" rel="noopener" target="_blank"><img alt="A morphological opening keeps strokes wider than the one-foot contours, isolating the heavy dashed boundaries." decoding="async" loading="lazy" src="img/opening.jpg"/></a><figcaption><span class="figure-number">Figure 11. </span>A morphological opening keeps strokes wider than the one-foot contours, isolating the heavy dashed boundaries.</figcaption></figure><p>Boundaries are linework, not objects, so they are found by stroke width. An opening (erosion, then dilation, with a 5 × 5 structuring element) removes every stroke thinner than the element and keeps the heavy ones. On a drainage area map, that separates the basin boundaries from the dense one-foot contours they sit on. Where vector paths exist, the same filter is applied directly on line width.</p><div class="equation"><pre><code>B = (I ⊖ S) ⊕ S ,      S = 5 × 5
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import cv2
+
+g = cv2.imread("drainage_area_map.png", cv2.IMREAD_GRAYSCALE)
+ink = (g &lt; 90).astype("uint8") * 255                         # dark linework
+S = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
+heavy = cv2.morphologyEx(ink, cv2.MORPH_OPEN, S)              # erosion, then dilation
+
+# vector route: the same filter on stroke width
+heavy_paths = [p for p in polylines if p["width"] &gt;= 1.5 and p["dashes"]]
+</code></pre></div><h3>7.3 Tracing, splitting and checking area</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/detection.jpg" rel="noopener" target="_blank"><img alt="The traced watershed: outer boundary in red, sub-basins EX 1 to EX 6 split at the divides, outfalls marked, and the evidence checklist for DR-17." decoding="async" loading="lazy" src="img/detection.jpg"/></a><figcaption><span class="figure-number">Figure 12. </span>The traced watershed: outer boundary in red, sub-basins EX 1 to EX 6 split at the divides, outfalls marked, and the evidence checklist for DR-17.</figcaption></figure><p>The heavy linework is closed into an outer polygon, and the interior divides split it into sub-basins. Each polygon's area comes from the shoelace formula and is compared with the acreage printed in its label, a check that catches both detection errors and drafting errors.</p><div class="equation"><pre><code>A = ½ | Σᵢ₌₁ⁿ ( xᵢ yᵢ₊₁ − xᵢ₊₁ yᵢ ) |
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import numpy as np
+
+def shoelace(pts):
+    x, y = np.asarray(pts, dtype=float).T
+    return 0.5 * abs(np.dot(x, np.roll(y, -1)) - np.dot(np.roll(x, -1), y))
+
+def check_basin(poly_px, ft_per_px, labeled_ac, tol=0.05):
+    ac = shoelace(poly_px) * ft_per_px ** 2 / 43_560        # square feet to acres
+    return ac, abs(ac - labeled_ac) / labeled_ac &lt;= tol
+</code></pre></div><div class="scroll"><table>
+<thead>
+<tr>
+<th>Sub-basin</th>
+<th>Labeled area</th>
+<th>Outfall</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>EX 1</td><td>270.97 ac</td><td>EX 1</td></tr>
+<tr><td>EX 2</td><td>109.87 ac</td><td>EX 2</td></tr>
+<tr><td>EX 3</td><td>115.14 ac</td><td>EX 3</td></tr>
+<tr><td>EX 4</td><td>240.92 ac</td><td>EX 4, at the 100-yr floodplain Zone A</td></tr>
+<tr><td>EX 5</td><td>9.01 ac</td><td>EX 5</td></tr>
+<tr><td>EX 6</td><td>19.21 ac</td><td>EX 6</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>765.12 ac</strong></td><td>Six outfalls</td></tr>
+</tbody>
+</table></div><p>With boundaries, flow arrows and the floodplain found, three of the four evidence items for DR-17 are satisfied on the drainage area map. The fourth, proposed drainage, is pending until the storm sheets are read.</p></div></section><section class="wrap-grid" id="checks"><aside class="margin-col"><div class="margin-note"><span class="label">Cross-sheet</span><p>Numbers that should agree across sheets are checked against each other.</p></div></aside><div class="content-col"><h2>8. Cross-sheet checks</h2><p>Some review questions can only be answered by reading two sheets together. The system checks the numbers a reviewer would compare, and treats disagreement as a question, not a verdict.</p><h3>8.1 The detention pond</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/pond.jpg" rel="noopener" target="_blank"><img alt="Table 3, the detention pond summary, against the hydraulic grade lines on pond cross section A-A. All four storms agree, and the reported freeboard is consistent." decoding="async" loading="lazy" src="img/pond.jpg"/></a><figcaption><span class="figure-number">Figure 13. </span>Table 3, the detention pond summary, against the hydraulic grade lines on pond cross section A-A. All four storms agree, and the reported freeboard is consistent.</figcaption></figure><p>The water surface elevations in the pond summary table match the hydraulic grade lines called out on the pond cross section for the 2-, 10-, 25- and 100-year storms. The reported 100-year freeboard of 1.05 ft equals the top of pond (762.75 ft) minus the 100-year water surface (761.70 ft).</p><div class="explorable">
+<div class="explorable-head split-head">
+<div>
+<p class="kicker">Explorable figure</p>
+<h4>Pond depth and freeboard by storm</h4>
+</div>
+<div aria-label="Choose design storm" class="button-row" role="group">
+<button aria-pressed="false" class="metric storm" data-storm="2">2-yr</button>
+<button aria-pressed="false" class="metric storm" data-storm="10">10-yr</button>
+<button aria-pressed="false" class="metric storm" data-storm="25">25-yr</button>
+<button aria-pressed="true" class="metric storm active" data-storm="100">100-yr</button>
+</div>
+</div>
+<div class="share-wrap">
+<div class="share-number" id="fb-number">1.05<small> ft freeboard</small></div>
+<div aria-label="Water depth fills 74.5% of the pond" class="share-bar" id="fb-bar">
+<span id="fb-fill" style="width:74.5%"></span>
+</div>
+<div class="share-labels">
+<span><i></i> water depth: <b id="fb-depth">3.07 ft</b></span>
+<span>freeboard: <b id="fb-free">1.05 ft</b></span>
+</div>
+<p class="metric-note" id="fb-note">WSE 761.70 ft · XS A-A HGL 761.70 ft · discharge 19.01 cfs · volume 13,842 ft³</p>
+</div>
+</div><h3>8.2 Storm Line A</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/manning.jpg" rel="noopener" target="_blank"><img alt="Storm Line A: Manning's equation gives a full-flow capacity of about 8.1 cfs for the 18-inch HDPE at 0.50 percent, against a 100-year design flow of 14.81 cfs. The finding is routed to the engineer." decoding="async" loading="lazy" src="img/manning.jpg"/></a><figcaption><span class="figure-number">Figure 14. </span>Storm Line A: Manning's equation gives a full-flow capacity of about 8.1 cfs for the 18-inch HDPE at 0.50 percent, against a 100-year design flow of 14.81 cfs. The finding is routed to the engineer.</figcaption></figure><p>On the storm sewer profile, the segment from the outlet at STA 1+79 to inlet A3 is an 18-inch HDPE pipe at 0.50 percent with n = 0.012, carrying a 100-year design flow of 14.81 cfs. Manning's equation gives its full-flow capacity:</p><div class="equation"><pre><code>        1.49
+Q  =  ────── · A · R^(2/3) · S^(1/2)
+         n
+
+A = π (0.75)² = 1.767 ft²,   R = D/4 = 0.375 ft
+Q_full = (1.49 / 0.012)(1.767)(0.375)^(2/3)(0.005)^(1/2) ≈ 8.07 cfs
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import math
+
+def manning_full(d_in, slope, n):
+    """full-flow capacity of a circular pipe, US units"""
+    d = d_in / 12
+    area = math.pi * d ** 2 / 4
+    r = d / 4                                   # hydraulic radius, flowing full
+    return 1.49 / n * area * r ** (2 / 3) * math.sqrt(slope)
+
+q_full = manning_full(18, 0.005, 0.012)         # 8.07 cfs
+ratio = 14.81 / q_full                          # 1.83
+</code></pre></div><p>A ratio of 1.83 is not necessarily an error: the profile shows the 100-year hydraulic grade line above the pipe crown, so the segment may be designed to flow under pressure. That is exactly the kind of finding that should not be resolved by the model. It is drafted as a question and routed to the engineer.</p><div class="explorable">
+<div class="explorable-head">
+<p class="kicker">Explorable figure</p>
+<h4>Try a pipe</h4>
+</div>
+<div class="participation-layout">
+<div class="sliders" id="pipe-controls">
+<label>Diameter (in) <output>18</output><input data-k="d" max="60" min="12" step="6" type="range" value="18"/></label>
+<label>Slope (%) <output>0.50</output><input data-k="s" max="200" min="10" step="5" type="range" value="50"/></label>
+<label>Manning n <output>0.012</output><input data-k="n" max="15" min="9" step="1" type="range" value="12"/></label>
+<label>Design flow (cfs) <output>14.81</output><input data-k="q" max="60" min="1" step="0.01" type="range" value="14.81"/></label>
+<button class="text-button" id="reset-pipe" type="button">Reset</button>
+<p class="slider-note" id="pipe-capacity">Full-flow capacity 8.07 cfs</p>
+</div>
+<div class="participation-readout">
+<div aria-label="Share of full-flow capacity used" class="participation-ring" id="pipe-ring"></div>
+<strong id="pipe-ratio">1.83</strong>
+<span>design flow / full-flow capacity</span>
+<p class="capacity-note" id="pipe-verdict">Above 1: route to engineer</p>
+</div>
+</div>
+</div></div></section><section class="wrap-grid" id="loop"><aside class="margin-col"><div class="margin-note"><span class="label">Human in the loop</span><p>The system drafts. The engineer decides.</p></div></aside><div class="content-col"><h2>9. The review loop</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/routing.jpg" rel="noopener" target="_blank"><img alt="Confidence routing: findings below the threshold, and any finding that involves engineering judgment (ringed), go to the reviewer." decoding="async" loading="lazy" src="img/routing.jpg"/></a><figcaption><span class="figure-number">Figure 15. </span>Confidence routing: findings below the threshold, and any finding that involves engineering judgment (ringed), go to the reviewer.</figcaption></figure><p>Every finding carries a confidence score. Findings below a threshold θ, and any finding in a category that involves engineering judgment, such as hydraulic capacity, design intent or a variance, go to the reviewer regardless of confidence. Everything else is drafted into the comment letter for the reviewer to confirm.</p><div class="equation"><pre><code>route(f) = reviewer   if  c(f) &lt; θ  ∨  f ∈ J
+           draft      otherwise
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">JUDGMENT = {"hydraulic_capacity", "design_intent", "variance"}
+
+def route(f, theta):
+    if f.confidence &lt; theta or f.category in JUDGMENT:
+        return "reviewer"
+    return "draft"
+</code></pre></div><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/review.jpg" rel="noopener" target="_blank"><img alt="The draft comment on Storm Line A. The engineer edits it, and the edit flows back into criterion DR-18 as a new condition and example." decoding="async" loading="lazy" src="img/review.jpg"/></a><figcaption><span class="figure-number">Figure 16. </span>The draft comment on Storm Line A. The engineer edits it, and the edit flows back into criterion DR-18 as a new condition and example.</figcaption></figure><p>The reviewer accepts, edits or rejects each drafted comment. An edit is not just saved to the letter. It is stored with the criterion as a new condition and a worked example, so the next review of a similar design starts from what this reviewer decided:</p><div class="equation"><pre><code>C_k  ←  C_k ∪ {(condition, example)}
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">def record_decision(tx, criterion_id, finding, action, text, reviewer):
+    tx.run("""
+        MATCH (c:Criterion {id: $cid})
+        CREATE (d:Decision {action: $action, text: $text, by: $by, at: datetime(),
+                            finding: $finding})
+        CREATE (d)-[:REVISES]-&gt;(c)
+    """, cid=criterion_id, action=action, text=text, by=reviewer,
+         finding=finding.model_dump_json())
+    # edits are retrieved as few-shot examples the next time this criterion runs
+</code></pre></div></div></section><section class="wrap-grid" id="implications"><aside class="margin-col"><div class="margin-note"><span class="label">Shared memory</span><p>Decisions live in the graph, not in one reviewer's head.</p></div></aside><div class="content-col"><h2>10. What it adds up to</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/network.jpg" rel="noopener" target="_blank"><img alt="One reviewer's decision, recorded in the shared graph, becomes available across all 1,500+ project sets." decoding="async" loading="lazy" src="img/network.jpg"/></a><figcaption><span class="figure-number">Figure 17. </span>One reviewer's decision, recorded in the shared graph, becomes available across all 1,500+ project sets.</figcaption></figure><p>Read together, the parts describe review as an information system rather than a sequence of individual readings. Criteria and decisions live in a shared graph, so one reviewer's decision is available across every project set the system holds. Review knowledge that used to stay with individuals becomes part of the system, where it can be inspected, questioned and corrected.</p><p>For practice, this has a concrete consequence. Consistency between reviewers, and between one review cycle and the next, stops depending on memory. A new reviewer inherits the conditions that experienced reviewers wrote in parentheses, and every drafted comment arrives with the sheet and region that support it.</p></div></section><section class="wrap-grid" id="limits"><aside class="margin-col"><div class="margin-note"><span class="label">Scope</span><p>Drafts findings; does not approve permits.</p></div></aside><div class="content-col"><h2>11. Limitations and responsible use</h2><p>The system is an aid to review, and its limits shape how it should be used. Detection and OCR make errors, especially on scanned or heavily overlapping sheets, which is why every finding carries its evidence region and every judgment-bearing finding is routed to a person. Criteria are compiled from one city's design manual and template; another jurisdiction needs its own compilation. Confidence scores are useful for routing only after they are calibrated against reviewer decisions, and the threshold θ is a policy choice, not a model property.</p><p>Most fundamentally, the engineer remains responsible for every judgment. The system should not approve or deny permits, rank applicants or designers, or be used to reduce review to a pass rate. Its role is to make the evidence visible, consistent and traceable. Plan sets for private developments should also be handled as confidential records, kept inside the reviewing organization, with only derived structure shared across reviews.</p></div></section></main>
+<div class="portfolio-end"><a href="../../index.html#projects">← Return to all projects</a></div></body>
+</html>

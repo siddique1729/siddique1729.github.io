@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Reading Policy Outlook Through Sentiment: Complete Research Essay</title>
+<meta content="A research essay by Jawwad Shadman Siddique on sentiment in 3,149 Turkish foreign-policy press statements from 2008 to 2023, presented at SICSS Turkey 2023." name="description"/>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="site.js"></script>
+<link href="../portfolio-essay.css" rel="stylesheet"/><script>try{document.documentElement.dataset.theme=localStorage.getItem("jawwad-portfolio-theme")==="light"?"light":"dark"}catch(e){}</script></head>
+<body>
+<a class="skip-link" href="#essay">Skip to essay</a>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="identity">
+<span class="name">Jawwad Shadman Siddique</span>
+<span class="slash">/</span>
+<span class="descriptor">computational social science</span>
+</div>
+<div class="top-actions"><a class="portfolio-return" href="../../index.html#projects">← All projects</a>
+<div class="menu-wrap">
+<button aria-controls="site-menu" aria-expanded="false" id="menu-toggle" type="button">Menu</button>
+<nav aria-label="Sections" class="site-menu" hidden="" id="site-menu">
+<a href="#video">Video</a><a href="#premise">Question</a><a href="#corpus">Corpus</a><a href="#scoring">Scoring</a><a href="#shape">Distribution</a><a href="#time">Over time</a><a href="#countries">Countries</a><a href="#limits">Limitations</a>
+</nav>
+</div>
+<button aria-label="Switch to dark theme" id="theme-toggle" type="button">Theme</button>
+</div>
+</div>
+</header>
+<main><section class="cover wrap-wide">
+<div class="cover-meta">
+<h1>Reading Policy Outlook Through Sentiment</h1>
+<p class="dek">Sentiment in Turkish foreign-policy press statements, 2008 to 2023.</p>
+<p class="cover-note">Presented at SICSS Turkey 2023.</p>
+</div>
+<figure class="cover-figure" id="video">
+<video aria-label="Narrated video: Reading Policy Outlook Through Sentiment" controls="" playsinline="" poster="img/poster.jpg" preload="none" src="video.mp4"></video>
+</figure>
+</section><section class="wrap-grid lede" id="essay"><aside class="margin-col"><div class="margin-note"><span class="label">Corpus</span><p>3,149 statements · 16 years · each tagged with the country it concerns.</p></div></aside><div class="content-col"><p class="opening">Every week, a foreign ministry speaks to the world in short official statements: condolences after an attack, a welcome for an agreement, a note on a minister’s visit. Read one at a time, they are routine. Read together, they trace how a state frames the world.</p><p>This project scores the sentiment of 3,149 Turkish foreign-policy press statements from 2008 to 2023, each tagged with the country it concerns, and asks how the tone of policy changes over time and across countries.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/stream.jpg" rel="noopener" target="_blank"><img alt="Statement cards tagged with countries scrolling across the frame." decoding="async" loading="lazy" src="img/stream.jpg"/></a><figcaption><span class="figure-number">Figure 01. </span>Official statements, one country at a time. Excerpts paraphrased for the video.</figcaption></figure></div></section><section class="wrap-grid" id="premise"><aside class="margin-col"><div class="margin-note"><span class="label">Question</span><p>Can the tone of official language serve as a signal of policy outlook?</p></div></aside><div class="content-col"><h2>1. The question</h2><p>Diplomatic language is formulaic by design, which makes changes in it informative. A shift from welcoming to condemning, or from one region to another, can mark a change in how a government sees its environment. The project treats each statement as a small measurement of that outlook and aggregates them by year and by country.</p></div></section><section class="wrap-grid" id="corpus"><aside class="margin-col"><div class="margin-note"><span class="label">Data</span><p>English versions of official statements, with date, region, title and text.</p></div></aside><div class="content-col"><h2>2. The corpus</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/corpus.jpg" rel="noopener" target="_blank"><img alt="The number 3,149 press statements and 16 years, above bars of statements per year from 2008 to 2023." decoding="async" loading="lazy" src="img/corpus.jpg"/></a><figcaption><span class="figure-number">Figure 02. </span>Statements per year. Coverage is fuller from 2012, and 2023 is partial.</figcaption></figure><p>Each record carries a date, a region or country, a title and the statement text. The corpus has about 240 statements a year from 2012 to 2022 and fewer before 2012 and in 2023. Turkey itself is the most frequent tag, followed by Afghanistan, Pakistan, Iraq, Syria and Somalia.</p></div></section><section class="wrap-grid" id="scoring"><aside class="margin-col"><div class="margin-note"><span class="label">Method</span><p>Lexicon-based compound score, −1 to +1.</p></div></aside><div class="content-col"><h2>3. Scoring sentiment</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/scoring.jpg" rel="noopener" target="_blank"><img alt="A sentence with condemn, terrorist and attack highlighted in maroon and welcome, cooperation and partners in bottle green, above a scale from minus one to plus one." decoding="async" loading="lazy" src="img/scoring.jpg"/></a><figcaption><span class="figure-number">Figure 03. </span>Words that pull a statement down or lift it up.</figcaption></figure><p>Each statement is scored with VADER, a lexicon- and rule-based sentiment model, which returns a compound score from −1 (strongly negative) to +1 (strongly positive). A statement counts as negative below −0.05 and positive above +0.05.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import pandas as pd
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+
+df = pd.read_csv("press_with_country.csv")          # Date, Month, Year, Region, Title, Statemet
+sia = SentimentIntensityAnalyzer()
+df["sentiment"] = df["Statemet"].fillna("").map(lambda t: sia.polarity_scores(t)["compound"])
+df = df[df["Year"].between(2008, 2023)]
+
+by_year = df.groupby("Year")["sentiment"].agg(mean="mean", n="count",
+                                              negative=lambda s: (s &lt; -0.05).mean())
+by_country = (df.groupby("Region")["sentiment"].agg(["mean", "count"])
+                .query("count &gt;= 40").sort_values("mean"))
+</code></pre></div></div></section><section class="wrap-grid" id="shape"><aside class="margin-col"><div class="margin-note"><span class="label">Distribution</span><p>43% negative · 51% positive · few in between.</p></div></aside><div class="content-col"><h2>4. A split tone</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/split.jpg" rel="noopener" target="_blank"><img alt="A histogram of sentiment scores with tall maroon bars near minus one and tall green bars near plus one." decoding="async" loading="lazy" src="img/split.jpg"/></a><figcaption><span class="figure-number">Figure 04. </span>Statements cluster at the extremes.</figcaption></figure><p>The distribution is strongly bimodal. Statements that condemn attacks or offer condolences score close to −1; those that welcome agreements, visits and cooperation score close to +1. Statements containing “condemn” average −0.63 and those containing “welcome” average +0.76.</p></div></section><section class="wrap-grid" id="time"><aside class="margin-col"><div class="margin-note"><span class="label">Over time</span><p>Positive to 2014 · negative 2015 to 2018 · recovering toward neutral.</p></div></aside><div class="content-col"><h2>5. The outlook over time</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/years.jpg" rel="noopener" target="_blank"><img alt="Line of mean sentiment by year, green through 2014, maroon from 2015 to 2018 in a shaded band, then rising toward zero, above bars of the share of negative statements." decoding="async" loading="lazy" src="img/years.jpg"/></a><figcaption><span class="figure-number">Figure 05. </span>Mean sentiment and share of negative statements by year.</figcaption></figure><p>Mean sentiment stays positive from 2008 to 2014, between about +0.03 and +0.31. From 2015 to 2018 it turns negative, reaching −0.155 in 2017, and more than half of all statements in each of those years are negative. After 2018 it recovers toward neutral, slightly positive in 2022 and 2023.</p><div class="explorable">
+<div class="explorable-head"><p class="kicker">Explorable figure</p><h4>One year of statements</h4></div>
+<div class="participation-layout">
+<div class="sliders"><label>Year <output>2015</output><input id="year-input" max="15" min="0" step="1" type="range" value="7"/></label><p class="slider-note">Ring: share of that year’s statements scored negative.</p></div>
+<div class="participation-readout"><div aria-label="Share negative" class="participation-ring" id="year-ring"></div><strong id="year-value"></strong><span>mean sentiment</span><p class="capacity-note" id="year-note"></p></div>
+</div></div></div></section><section class="wrap-grid" id="countries"><aside class="margin-col"><div class="margin-note"><span class="label">Countries</span><p>Pakistan −0.60 · Iraq −0.46 · Somalia −0.41 · Libya +0.33 · Yemen +0.40.</p></div></aside><div class="content-col"><h2>6. Tone by country</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/regions.jpg" rel="noopener" target="_blank"><img alt="Horizontal bars of mean sentiment for ten countries, maroon to the left for Pakistan, Iraq, Somalia and Afghanistan, green to the right for Libya and Yemen." decoding="async" loading="lazy" src="img/regions.jpg"/></a><figcaption><span class="figure-number">Figure 06. </span>Mean sentiment for countries with at least 40 statements, excluding Turkey.</figcaption></figure><p>Among countries with at least 40 statements, those about Pakistan, Iraq and Somalia are the most negative, reflecting condolence and condemnation statements after attacks. Statements about Libya and Yemen lean positive, often welcoming ceasefires, talks and agreements.</p></div></section><section class="wrap-grid" id="limits"><aside class="margin-col"><div class="margin-note"><span class="label">Limitations</span><p>A lexicon reads words, not diplomacy.</p></div></aside><div class="content-col"><h2>7. Limitations</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/close.jpg" rel="noopener" target="_blank"><img alt="The sentence how a state frames the world, and when that frame changes." decoding="async" loading="lazy" src="img/close.jpg"/></a><figcaption><span class="figure-number">Figure 07. </span>Official language as a compact signal.</figcaption></figure><p>A general-purpose lexicon reads words rather than diplomatic intent: a statement condemning an attack and expressing solidarity is scored negative even when its stance is supportive. Coverage varies by year and the country tags reflect the statement’s subject, not its audience. The scores describe tone, not policy; they are a starting point for close reading rather than a substitute for it.</p></div></section></main>
+<div class="portfolio-end"><a href="../../index.html#projects">← Return to all projects</a></div></body>
+</html>

@@ -1,0 +1,151 @@
+/* Reference-inspired literary typography. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500;1,700&family=Baskervville:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root{
+  --type-display:'Cormorant Garamond','Times New Roman',serif;
+  --type-title:'Cormorant Garamond','Baskervville','Times New Roman',serif;
+  --type-text:'Baskervville','EB Garamond','Times New Roman',serif;
+  --type-mono:'IBM Plex Mono','Courier New',monospace;
+  --sans:var(--type-text);
+  --serif:var(--type-text);
+  --mono:var(--type-mono);
+}
+
+body,button,input,select,textarea{font-family:var(--type-text);font-size:19px;line-height:1.58;font-kerning:normal;font-optical-sizing:auto;}
+
+/* Major section headings */
+.intro h1,
+.about h1,
+.dossier h1,
+.cv h1,
+main>section[id]>h2,
+.mast h1{
+  font-family:var(--type-display);
+  font-style:italic;
+  font-weight:300 !important;
+  letter-spacing:-.02em;
+}
+
+#projects>h2{font-size:clamp(60px,7vw,108px) !important;line-height:0.98 !important;}
+.section h2,.about-section h2{font-size:clamp(34px,3.2vw,50px);}
+
+/* Division headings + project/article titles */
+.division-head h3,
+.project h3,
+.division-grid .project h3,
+.essay-feature h3,
+.about-section>h2,
+.subheading,
+.article h2,
+.article h3,
+.experience-grid .about-record h3,
+.about-record h3,
+.dossier h2,
+.contact-layout h3,
+.creative-study h3{
+  font-family:var(--type-title);
+  font-style:italic;
+  font-weight:400 !important;
+  letter-spacing:-.012em;
+}
+.division-head h3{font-size:clamp(34px,4.4vw,66px) !important;line-height:1.02 !important;}
+.division-grid .project h3{font-size:clamp(25px,2vw,31px) !important;line-height:1.12 !important;}
+.experience-grid .about-record h3,.about-record h3{font-size:21px;line-height:1.24;}
+
+/* Body copy */
+.intro-lead,.dossier .lead,.question-strip #question,
+.intro>p:not(.intro-lead),.about-intro,.division-head p:not(.quiet),.essay-feature p:not(.quiet),
+.dossier aside p,.about-record p:not(.quiet),.experience-grid .about-record p:not(.quiet),
+.contact-layout p,.gallery-note,.creative-study p,.article,.article table,.toc,.dek{
+  font-family:var(--type-text);
+}
+.intro>p:not(.intro-lead),.about-intro,.division-head p:not(.quiet),.essay-feature p:not(.quiet),.dossier aside p,.about-record p:not(.quiet),.experience-grid .about-record p:not(.quiet),.contact-layout p{font-size:19px;line-height:1.58;}
+.article{font-size:21px;line-height:1.68;--serif:var(--type-text);}
+
+/* Nav + metadata */
+.mast-nav a{
+  font-family:var(--type-text);
+  font-style:italic;
+  font-weight:700 !important;
+  letter-spacing:0;
+  text-transform:lowercase;
+}
+.quiet,.meta,.venue,.project small,.film figcaption,.kicker,.byline,.toc-label,.codebar,.copy,.foot-label,.theme-toggle,.article figcaption,.article figcaption span{font-family:var(--type-mono);letter-spacing:0;}
+.division-grid .project small{font-size:11px !important;line-height:1.5;display:block;}
+.plain-link,.record,.related,.essay-link{font-size:18px;}
+pre,code,.highlight{font-family:var(--type-mono);}
+
+/* Keep the ampersand conventional and upright. */
+.plain-ampersand{font-family:Georgia,'Times New Roman',serif !important;font-style:normal !important;font-weight:inherit;letter-spacing:0;}
+
+@media(max-width:780px){
+  .mast-nav a{font-size:15px;}
+  .intro>p:not(.intro-lead),.about-intro,.division-head p:not(.quiet){font-size:18px;}
+  .article{font-size:19px;}
+  .division-head h3{font-size:clamp(30px,4vw,54px) !important;}
+}
+@media(max-width:520px){
+  .mast-nav a{font-size:14px;}
+  .division-head p:not(.quiet){font-size:18px !important;}
+  .article{font-size:18px;}
+  #projects>h2{font-size:48px !important;}
+  .division-head h3{font-size:32px !important;}
+}
+@media print{body{font-size:11pt}.cv p,.cv .record{font-size:11pt}.cv .quiet,.cv .venue{font-size:9pt}}
+
+/* Awards: quiet editorial entries with compact institutional marks. */
+.award-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 54px;align-items:start}
+.award-item{padding:24px 0 28px;border-bottom:2px solid var(--editorial-rule);min-width:0}
+.award-item h3{font-family:var(--type-title);font-size:clamp(25px,2.3vw,32px);font-style:italic;font-weight:700;line-height:1.15;margin:0 0 10px;color:var(--ink)}
+.award-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--type-mono);font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:12px;min-height:28px}
+.award-logo{width:26px;height:26px;object-fit:contain;background:#fff;padding:2px;border-radius:3px;flex:none;display:inline-block}
+.award-logo[hidden]{display:none}
+.award-item p{font-size:18px;line-height:1.55;color:var(--body-text);margin:0 0 7px;max-width:54ch}
+.award-source{font-family:var(--type-mono);font-size:12px;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+#achievements .about-record h3{font-weight:700!important}
+@media(max-width:760px){.award-list{grid-template-columns:1fr;gap:0}.award-item{padding:22px 0}.award-item h3{font-size:26px}}
+
+/* Entrepreneurship: two long-form, editorial case studies. */
+.venture-stories{display:grid;gap:52px}
+.venture-story{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.55fr);gap:clamp(30px,6vw,92px);align-items:start}
+.venture-story+.venture-story{border-top:2px solid var(--editorial-rule);padding-top:52px}
+.venture-header{min-width:0}
+.venture-kicker{font-family:var(--type-mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 18px}
+.venture-header h3{font-family:var(--type-display);font-size:clamp(44px,5vw,74px);font-weight:400;font-style:italic;line-height:1.03;letter-spacing:-.02em;margin:0 0 14px;color:var(--ink)}
+.venture-role{font-family:var(--type-text);font-size:20px;font-weight:700;line-height:1.35;margin:0 0 25px;color:var(--ink)}
+.venture-deck{font-family:var(--type-text);font-style:italic;font-size:clamp(21px,2.1vw,29px);line-height:1.4;color:var(--body-text);margin:0;max-width:25ch}
+.venture-content{min-width:0;max-width:760px;font-size:19px;line-height:1.7;color:var(--body-text)}
+.venture-content p{margin:0 0 22px;overflow-wrap:break-word}
+.venture-content h4{font-family:var(--type-title);font-style:italic;font-weight:700;font-size:clamp(25px,2.5vw,34px);line-height:1.2;color:var(--ink);margin:30px 0 12px}
+.venture-content h4:first-child{margin-top:0}
+.venture-content strong{color:var(--ink)}
+.venture-content a,.venture-summary a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:var(--ink)}
+.venture-content a:hover,.venture-summary a:hover{text-decoration-thickness:2px}
+.venture-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:32px 0 36px;padding:22px 0;border-top:2px solid var(--editorial-rule);border-bottom:2px solid var(--editorial-rule)}
+.venture-metrics dt{font-family:var(--type-display);font-style:normal;font-weight:400;font-size:clamp(32px,3.5vw,52px);line-height:1.05;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.venture-metrics dd{font-family:var(--type-mono);font-size:10px;line-height:1.55;color:var(--muted);margin:9px 0 0}
+.venture-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:24px 0;margin:12px 0 26px;background:none}
+.venture-flow>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.venture-flow strong{font-family:var(--type-title);font-size:25px;font-style:italic;font-weight:500;line-height:1.15}
+.venture-flow span:not(.flow-arrow){font-size:13px;line-height:1.4}
+.venture-flow .flow-index{font-family:var(--type-mono);font-size:11px!important;color:var(--muted)}
+.flow-arrow{color:var(--muted);font-size:22px}
+.venture-content .venture-source{font-size:14px;line-height:1.6;color:var(--muted);margin:24px 0 0}
+@media(max-width:860px){.venture-story{grid-template-columns:1fr;gap:28px}.venture-header .venture-deck{max-width:48ch}.venture-content{max-width:none}.venture-story+.venture-story{padding-top:36px}.venture-stories{gap:36px}}
+@media(max-width:480px){.venture-metrics{gap:10px}.venture-metrics dt{font-size:31px}.venture-metrics dd{font-size:9px}.venture-content{font-size:18px}.venture-flow{gap:7px}.venture-flow strong{font-size:19px}.venture-flow span:not(.flow-arrow){font-size:12px}.flow-arrow{font-size:16px}}
+
+/* Work and academic institution icons, matching the awards metadata. */
+.training-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:28px}
+.training-meta .training-logo{width:26px;height:26px;flex:none;vertical-align:middle}
+
+/* Education: compact relevant coursework lists. */
+.relevant-coursework { margin-top: 18px; color: var(--ink); }
+.relevant-coursework h4 { font-family: var(--type-text); font-size: 17px; font-style: normal; font-weight: 700; line-height: 1.3; margin: 0 0 8px; }
+.relevant-coursework ul { margin: 0; padding-left: 1.15em; font-family: var(--type-text); font-size: 16px; line-height: 1.5; color: var(--body-text, var(--ink)); }
+.relevant-coursework li { padding-left: .12em; margin: 0 0 4px; }
+.relevant-coursework strong { font-weight: 600; }
+@media print { .relevant-coursework { margin-top: 8px; } .relevant-coursework h4, .relevant-coursework ul { font-size: 10pt; } }
+
+/* Supporting coverage links: keep each source independently readable. */
+.award-coverage{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:8px;}
+.award-coverage .award-source{line-height:1.55;overflow-wrap:anywhere;}

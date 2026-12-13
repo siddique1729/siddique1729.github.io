@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>LucidMap: Complete Research Essay</title>
+<meta content="A research essay by Jawwad Shadman Siddique on LucidMap, a system that builds story maps of market movements from financial news with multisource ingestion, NLP event extraction and retrieval-augmented synthesis. ACM Hypertext Summer School 2025." name="description"/>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="site.js"></script>
+<link href="../portfolio-essay.css" rel="stylesheet"/><script>try{document.documentElement.dataset.theme=localStorage.getItem("jawwad-portfolio-theme")==="light"?"light":"dark"}catch(e){}</script></head>
+<body>
+<a class="skip-link" href="#essay">Skip to essay</a>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="identity">
+<span class="name">Jawwad Shadman Siddique</span>
+<span class="slash">/</span>
+<span class="descriptor">narrative AI</span>
+</div>
+<div class="top-actions"><a class="portfolio-return" href="../../index.html#projects">← All projects</a>
+<div class="menu-wrap">
+<button aria-controls="site-menu" aria-expanded="false" id="menu-toggle" type="button">Menu</button>
+<nav aria-label="Sections" class="site-menu" hidden="" id="site-menu">
+<a href="#video">Video</a><a href="#premise">Question</a><a href="#pipeline">Pipeline</a><a href="#sources">Sources</a><a href="#nlp">NLP</a><a href="#rag">Synthesis</a><a href="#findings">Findings</a><a href="#limits">Limitations</a>
+</nav>
+</div>
+<button aria-label="Switch to dark theme" id="theme-toggle" type="button">Theme</button>
+</div>
+</div>
+</header>
+<main><section class="cover wrap-wide">
+<div class="cover-meta">
+<h1>LucidMap</h1>
+<p class="dek">Story maps of market movements, extracted from financial news.</p>
+<p class="cover-note"><a href="https://ht.acm.org/ht2025/summer-school/" rel="noopener" target="_blank">ACM Hypertext Summer School 2025</a>.</p>
+</div>
+<figure class="cover-figure" id="video">
+<video aria-label="Narrated video: LucidMap" controls="" playsinline="" poster="img/poster.jpg" preload="none" src="video.mp4"></video>
+</figure>
+</section><section class="wrap-grid lede" id="essay"><aside class="margin-col"><div class="margin-note"><span class="label">Story map</span><p>What happened · when it happened · how the market felt about it.</p></div></aside><div class="content-col"><p class="opening">A stock chart tells you what happened. It never tells you why. Behind every jump and every drop there is a story: a merger, a lost quarter, a new contract, a regulator’s ruling.</p><p>Financial markets are driven as much by narrative as by fundamentals, yet most quantitative pipelines treat news as a secondary sentiment signal. A price trajectory cannot be understood from sentiment scores alone. It requires knowing which events occurred, how the market interpreted each one, and how those interpretations compounded into trends or reversals.</p><p><strong>LucidMap</strong> builds story maps of market movements from financial news: a chronological assembly of catalysts, the sentiment around each, and the connective tissue linking them, which is how journalists and analysts explain price movements to people. It collects articles from multiple sources, extracts events and sentiment shifts with an NLP pipeline, and uses retrieval-augmented generation to produce a visual timeline for a given stock.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/hook.jpg" rel="noopener" target="_blank"><img alt="A price line with three story events marked: a merger and a new contract in green, a lost quarter in red." decoding="async" loading="lazy" src="img/hook.jpg"/></a><figcaption><span class="figure-number">Figure 01. </span>A price chart with its story. The series is schematic, drawn for the video.</figcaption></figure></div></section><section class="wrap-grid" id="premise"><aside class="margin-col"><div class="margin-note"><span class="label">Five steps</span><p>Ingestion · event extraction · narrative fusion · timeline ordering · visual synthesis.</p></div></aside><div class="content-col"><h2>1. Beyond a sentiment score</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/problem.jpg" rel="noopener" target="_blank"><img alt="Headline cards falling into a sentiment gauge that reads minus 0.18, with the questions which event and what came next." decoding="async" loading="lazy" src="img/problem.jpg"/></a><figcaption><span class="figure-number">Figure 02. </span>A single score says how the market felt, but not which event it reacted to or what followed.</figcaption></figure><p>Building story maps automatically is a nontrivial NLP challenge. It requires large-scale ingestion of heterogeneous news; entity-anchored event extraction with temporal grounding; cross-source narrative fusion that reconciles redundant or conflicting coverage; coherent timeline ordering; and fluent, visually grounded synthesis. LucidMap addresses all five in one pipeline.</p><p>Prior work is close on each side. Financial sentiment models such as FinBERT show that general-purpose classifiers underperform on financial text. Event-driven stock analysis extracts structured events, but optimizes for price prediction rather than explanation. Retrieval-augmented generation has been applied to financial question answering. Timeline summarization produces text-only output. LucidMap applies retrieval to a curated temporal event index and extends timeline summarization into a visual map with an explicit sentiment arc.</p></div></section><section class="wrap-grid" id="pipeline"><aside class="margin-col"><div class="margin-note"><span class="label">Architecture</span><p>Five stages, from raw headlines to a map a reader can follow.</p></div></aside><div class="content-col"><h2>2. The pipeline</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/pipeline.jpg" rel="noopener" target="_blank"><img alt="Five-stage diagram: data sources GDELT, NewsAPI, SEC EDGAR and RSS; ingestion and filtering; NLP processing with entity extraction, sentiment scoring, event detection and timeline ordering; RAG with vector index, retrieval, LLM synthesis and narrative generation; and story map outputs." decoding="async" height="1011" loading="lazy" src="img/pipeline.jpg" style="aspect-ratio:2361/1011" width="2361"/></a><figcaption><span class="figure-number">Figure 03. </span>The five-stage LucidMap pipeline, from heterogeneous news APIs to structured story maps.</figcaption></figure></div></section><section class="wrap-grid" id="sources"><aside class="margin-col"><div class="margin-note"><span class="label">Four sources</span><p>GDELT · NewsAPI · SEC EDGAR · sector RSS feeds.</p></div></aside><div class="content-col"><h2>3. Ingestion and filtering</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/sources.jpg" rel="noopener" target="_blank"><img alt="Four colored source tiles streaming article chips into a per-ticker cache, with duplicates crossed out and a relevance formula." decoding="async" loading="lazy" src="img/sources.jpg"/></a><figcaption><span class="figure-number">Figure 04. </span>Four complementary sources feed a per-ticker cache. Duplicates are removed and irrelevant articles discarded.</figcaption></figure><p>For each ticker the system queries four complementary sources. GDELT 2.0 provides real-time event coding across tens of thousands of global news sources. NewsAPI covers a broad range of outlets with date-range and keyword filters. SEC EDGAR full-text search surfaces 8-K, 10-Q and S-1 filings, which serve as authoritative timestamps for material corporate events. RSS and web scraping add sector outlets that the others do not index, such as BioPharma Catalyst, DefenseNews and SemiAnalysis.</p><p>Articles are deduplicated by URL and headline similarity, then scored for relevance by TF-IDF cosine similarity against the ticker’s entity profile; those below a threshold are discarded:</p><div class="equation"><pre><code>rel(a) = cos( tfidf(a), tfidf(ticker profile) )  ≥  θ
+</code></pre></div><p>The filtered corpus is stored in a per-ticker SQLite cache with date, source, headline, body and URL.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import sqlite3
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+def filter_corpus(articles, profile, theta=THETA):
+    seen, kept = set(), []
+    for a in articles:
+        key = (a["url"], normalize(a["headline"]))
+        if key in seen or near_duplicate(a["headline"], kept):
+            continue
+        seen.add(key); kept.append(a)
+    vec = TfidfVectorizer(stop_words="english").fit([profile] + [a["headline"] + " " + a["body"] for a in kept])
+    P = vec.transform([profile])
+    return [a for a in kept
+            if cosine_similarity(P, vec.transform([a["headline"] + " " + a["body"]]))[0, 0] &gt;= theta]
+
+db = sqlite3.connect(f"cache/{ticker}.db")
+db.execute("CREATE TABLE IF NOT EXISTS news (date TEXT, source TEXT, headline TEXT, body TEXT, url TEXT UNIQUE)")
+</code></pre></div><p><em>(Simplified sketch; keys, thresholds and prompts are placeholders.)</em></p></div></section><section class="wrap-grid" id="nlp"><aside class="margin-col"><div class="margin-note"><span class="label">Four components</span><p>spaCy entities · FinBERT sentiment · zero-shot RoBERTa events · timeline construction.</p></div></aside><div class="content-col"><h2>4. NLP processing</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/nlp.jpg" rel="noopener" target="_blank"><img alt="A sample headline with NVIDIA, U.S. and September highlighted as entities, a red FinBERT bar at minus 0.71, and a regulatory ruling event tag." decoding="async" loading="lazy" src="img/nlp.jpg"/></a><figcaption><span class="figure-number">Figure 05. </span>Reading one article. The headline is written for the figure.</figcaption></figure><p>Four components run in sequence. <strong>Named entity recognition:</strong> spaCy’s transformer pipeline extracts organizations, people, dates and instruments, and normalizes surface forms to a canonical ticker. <strong>Sentiment scoring:</strong> FinBERT scores each headline and body, giving a signed magnitude per article. <strong>Event detection:</strong> a zero-shot RoBERTa classifier assigns each article to a financial event taxonomy covering IPOs, mergers, earnings, regulatory rulings, executive changes, product launches and macro events.</p><div class="explorable">
+<div class="explorable-head">
+<p class="kicker">Explorable figure</p>
+<h4>From a sentiment score to a mood label</h4>
+</div>
+<div class="participation-layout">
+<div class="sliders">
+<label>Signed FinBERT sentiment <output>-0.71</output><input id="mood-input" max="100" min="-100" step="1" type="range" value="-71"/></label>
+<button class="text-button" id="reset-mood" type="button">Reset</button>
+<p class="slider-note">Thresholds of ±0.15 are illustrative.</p>
+</div>
+<div class="participation-readout">
+<div aria-label="Sentiment from minus one to one" class="participation-ring" id="mood-ring"></div>
+<strong id="mood-value">fear</strong>
+<span>story map label</span>
+<p class="capacity-note">fear · neutral · optimism</p>
+</div>
+</div>
+</div><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/boundary.jpg" rel="noopener" target="_blank"><img alt="A rolling daily sentiment line colored green, grey and red, with three dashed event boundaries where it shifts sharply." decoding="async" loading="lazy" src="img/boundary.jpg"/></a><figcaption><span class="figure-number">Figure 06. </span>Event boundaries where rolling daily sentiment shifts. The series is schematic.</figcaption></figure><p>Event boundaries are detected with a variance test on rolling daily sentiment:</p><div class="equation"><pre><code>Var over [t − w, t] of daily sentiment  &gt;  τ   ⇒   event boundary at t
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import spacy
+from transformers import pipeline
+
+nlp = spacy.load("en_core_web_trf")
+finbert = pipeline("text-classification", model="ProsusAI/finbert", top_k=None)
+zeroshot = pipeline("zero-shot-classification", model="roberta-large-mnli")
+EVENTS = ["IPO", "merger", "earnings release", "regulatory ruling",
+          "executive change", "product launch", "macro event"]
+
+def process(a):
+    ents = [(e.text, e.label_) for e in nlp(a["headline"] + ". " + a["body"][:2000]).ents]
+    probs = {d["label"]: d["score"] for d in finbert(a["headline"])[0]}
+    sentiment = probs["positive"] - probs["negative"]          # signed magnitude
+    event = zeroshot(a["headline"], EVENTS)["labels"][0]
+    return {**a, "entities": ents, "sentiment": sentiment, "event": event}
+
+def boundaries(daily, w=WINDOW, tau=TAU):
+    return [t for t in range(w, len(daily)) if daily[t - w:t].var() &gt; tau]
+</code></pre></div><p><em>(Simplified sketch; keys, thresholds and prompts are placeholders.)</em></p></div></section><section class="wrap-grid" id="rag"><aside class="margin-col"><div class="margin-note"><span class="label">Structured output</span><p>Each segment carries a period, an event label, a sentiment class and a short narrative.</p></div></aside><div class="content-col"><h2>5. Timeline and RAG synthesis</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/rag.jpg" rel="noopener" target="_blank"><img alt="Eight time bins of candidate event bars; in each, the tallest bar is colored by sentiment and topped with a node." decoding="async" loading="lazy" src="img/rag.jpg"/></a><figcaption><span class="figure-number">Figure 07. </span>Timeline construction. The top-ranked event in each bin becomes a canonical node. Values are schematic.</figcaption></figure><p>Events are grouped into temporal bins and ranked by a composite score that combines source authority, coverage breadth and sentiment magnitude. The top-ranked event per bin becomes a canonical node in the narrative timeline:</p><div class="equation"><pre><code>S(e)  =  w₁ · authority(e)  +  w₂ · breadth(e)  +  w₃ · |sentiment(e)|
+</code></pre></div><div class="explorable">
+<div class="explorable-head">
+<p class="kicker">Explorable figure</p>
+<h4>Which event becomes the timeline node?</h4>
+</div>
+<div class="participation-layout">
+<div class="sliders" id="score-controls">
+<label>Weight on source authority <output>0.40</output><input max="100" min="0" step="1" type="range" value="40"/></label>
+<label>Weight on coverage breadth <output>0.30</output><input max="100" min="0" step="1" type="range" value="30"/></label>
+<label>Weight on sentiment magnitude <output>0.30</output><input max="100" min="0" step="1" type="range" value="30"/></label>
+<button class="text-button" id="reset-score" type="button">Reset</button>
+<p class="slider-note" id="score-note"></p>
+</div>
+<div class="participation-readout">
+<div aria-label="Winning composite score" class="participation-ring" id="score-ring"></div>
+<strong id="score-value"></strong>
+<span>top composite score in the bin</span>
+</div>
+</div>
+<div class="scroll"><table><thead><tr><th>Candidate event (illustrative)</th><th>Authority</th><th>Breadth</th><th>|Sentiment|</th><th>Score</th></tr></thead><tbody id="score-list"></tbody></table></div>
+</div><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/fusion.jpg" rel="noopener" target="_blank"><img alt="Panel a: per-source sentiment streams for Reuters, Bloomberg, SEC filings and GDELT fused into one timeline with IPO, M&amp;amp;A, drop and rally events. Panel b: curated timeline, sentence encoder, FAISS index, query, top-k retrieval, GPT-4 prompt with an output schema, and story map output." decoding="async" height="1246" loading="lazy" src="img/fusion.jpg" style="aspect-ratio:2471/1246" width="2471"/></a><figcaption><span class="figure-number">Figure 08. </span>(a) Multisource narrative fusion via per-stream sentiment and event boundaries. (b) RAG-driven story map synthesis with a structured output schema.</figcaption></figure><p>The structured timeline is encoded into a dense vector index with a sentence encoder. A natural language query retrieves the most relevant timeline chunks, which are injected into a GPT-4 prompt with a structured output schema. Each segment carries a period, an event label, a sentiment class of fear, neutral or optimism, and a short narrative. The output is rendered as a price chart with event nodes coded by sentiment and thought-bubble callouts for the dominant narrative at each inflection point.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/schema.jpg" rel="noopener" target="_blank"><img alt="The fusion figure beside a JSON card with period 2023-12, event large reported loss, sentiment fear and a short narrative, and three pills for fear, neutral and optimism." decoding="async" loading="lazy" src="img/schema.jpg"/></a><figcaption><span class="figure-number">Figure 09. </span>One synthesized segment. The narrative text is illustrative.</figcaption></figure><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import json
+from sentence_transformers import SentenceTransformer
+import faiss
+
+enc = SentenceTransformer("all-MiniLM-L6-v2")
+chunks = [f'{n["period"]} | {n["event"]} | sentiment {n["sentiment"]:+.2f} | {n["headline"]}' for n in timeline]
+X = enc.encode(chunks, normalize_embeddings=True)
+index = faiss.IndexFlatIP(X.shape[1]); index.add(X)
+
+SCHEMA = {"segments": [{"period": "YYYY-MM", "event": "str",
+                        "sentiment": "fear | neutral | optimism", "narrative": "str"}]}
+
+def story_map(query, k=12):
+    _, I = index.search(enc.encode([query], normalize_embeddings=True), k)
+    context = "\n".join(chunks[i] for i in sorted(I[0]))
+    out = llm(model="gpt-4", system=STORY_PROMPT,
+              user=f"{query}\n\nTimeline:\n{context}\n\nReturn JSON matching {json.dumps(SCHEMA)}")
+    return json.loads(out)
+</code></pre></div><p><em>(Simplified sketch; keys, thresholds and prompts are placeholders.)</em></p></div></section><section class="wrap-grid" id="findings"><aside class="margin-col"><div class="margin-note"><span class="label">Three sectors</span><p>Defense AI · biotechnology · semiconductors.</p></div></aside><div class="content-col"><h2>6. Findings: three story maps</h2><h3>6.1 BigBear.ai (BBAI), defense AI</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/bbai.jpg" rel="noopener" target="_blank"><img alt="Illustrated BigBear.ai story map from 2020: SPAC merger and IPO in September 2021, a fear phase after a 29 million dollar loss in December 2023, AWS and AI partnerships, a new CEO, government contracts and AI defense contracts." decoding="async" height="1024" loading="lazy" src="img/bbai.jpg" style="aspect-ratio:1536/1024" width="1536"/></a><figcaption><span class="figure-number">Figure 10. </span>BigBear.ai, 2020 to 2025.</figcaption></figure><p>BigBear.ai went public via SPAC merger in September 2021. The map surfaces four sentiment phases: speculative optimism around the IPO, a prolonged fear period driven by a large reported net loss in December 2023, a recovery anchored by an AWS partnership and government contracts, and renewed optimism after a new CEO appointment and fresh AI defense contract momentum. AI defense contract speculation recurs as a callout theme that sustained interest even through the fear phase.</p><h3>6.2 Viking Therapeutics (VKTX), biotech</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/vktx.jpg" rel="noopener" target="_blank"><img alt="Illustrated Viking Therapeutics story map from 2015: IPO, a long metabolic pipeline plateau, GLP-1/GIP VK2735, speculation about acquisition, a sharp rally around the March 2025 Phase 3 program, and an August 2025 drop on discontinuation concerns." decoding="async" height="1333" loading="lazy" src="img/vktx.jpg" style="aspect-ratio:2000/1333" width="2000"/></a><figcaption><span class="figure-number">Figure 11. </span>Viking Therapeutics, 2015 to 2025.</figcaption></figure><p>Viking’s narrative is dominated by its GLP-1/GIP dual agonist VK2735. The map captures the 2015 IPO, a decade-long plateau of gradual pipeline development, the sharp rally around the March 2025 Phase 3 VANQUISH program initiation, and a correction attributed to discontinuation concerns in August 2025. Two competing threads recur: acquisition speculation and clinical optimism.</p><h3>6.3 NVIDIA (NVDA), semiconductors</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/nvda.jpg" rel="noopener" target="_blank"><img alt="Illustrated NVIDIA story map from 2020 to 2025: crypto mining demand, the AI boom, a May drop and oversupply of GPUs, record GPU demand, and U.S. export restrictions with a September 2024 drop." decoding="async" height="1024" loading="lazy" src="img/nvda.jpg" style="aspect-ratio:1536/1024" width="1536"/></a><figcaption><span class="figure-number">Figure 12. </span>NVIDIA, 2020 to 2025.</figcaption></figure><p>NVIDIA’s narrative is the most complex: three sequential demand eras, from the crypto mining GPU boom of 2020 to 2022, to the AI infrastructure boom, to the 2024 phase of record GPU backlog. A mid-2023 oversupply correction is classified as a macro event interrupting the optimism arc, and the September 2024 drop linked to U.S. export restrictions is flagged as a structural narrative shift rather than a transient fluctuation.</p><h3>6.4 Grounding beyond the training cutoff</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/why.jpg" rel="noopener" target="_blank"><img alt="A timeline from 2015 to 2026 with a purple dashed model training cutoff; IPO, SPAC merger and large loss sit before it, Phase 3 begins and correction after it." decoding="async" loading="lazy" src="img/why.jpg"/></a><figcaption><span class="figure-number">Figure 13. </span>Catalysts after a language model’s training cutoff. The cutoff position is illustrative.</figcaption></figure><p>Across all three tickers the pipeline identifies the events that domain experts and financial journalists cite as primary catalysts, including events that postdate general LLM training cutoffs, such as the March 2025 VANQUISH initiation and the August 2025 VKTX correction. That is the value of grounding synthesis in retrieved, timestamped articles. The multisource design matters: EDGAR surfaces corporate events before wire coverage, GDELT captures geopolitical catalysts underrepresented in financial feeds, and sector RSS surfaces clinical and defense developments that major wires report late.</p></div></section><section class="wrap-grid" id="limits"><aside class="margin-col"><div class="margin-note"><span class="label">Failure modes</span><p>Entity noise for co-covered large caps · trial phases missing from general taxonomies · redacted defense contracts.</p></div></aside><div class="content-col"><h2>7. Limitations</h2><p>Entity disambiguation is noisy for large-cap tickers co-covered with peers, such as NVIDIA alongside AMD and Palantir. Clinical trial phase transitions are underrepresented in general event taxonomies, and partially redacted defense contract announcements limit assessment of event magnitude.</p><p>The system depends on commercial API access with rate limits and coverage gaps, so tickers with sparse coverage produce less complete maps. The event taxonomy was designed around the three sectors studied and will need adaptation for others such as consumer goods, real estate or commodities. Synthesis uses GPT-4, which adds cost and reproducibility constraints; evaluation against open-weight alternatives remains future work. Only English sources are processed. Future work will extend the taxonomy, add multilingual sources and explore interactive story map interfaces for real-time analyst workflows.</p></div></section></main>
+<div class="portfolio-end"><a href="../../index.html#projects">← Return to all projects</a></div></body>
+</html>

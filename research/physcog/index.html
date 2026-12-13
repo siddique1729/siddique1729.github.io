@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Decoding Feynman: Complete Research Essay</title>
+<meta content="A research essay by Jawwad Shadman Siddique on Decoding Feynman, a cognitive knowledge graph of physics reasoning extracted from the Feynman Lectures on Physics with retrieval-augmented annotation, SPECTER2 embeddings and HDBSCAN clustering." name="description"/>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="site.js"></script>
+<link href="../portfolio-essay.css" rel="stylesheet"/><script>try{document.documentElement.dataset.theme=localStorage.getItem("jawwad-portfolio-theme")==="light"?"light":"dark"}catch(e){}</script></head>
+<body>
+<a class="skip-link" href="#essay">Skip to essay</a>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="identity">
+<span class="name">Jawwad Shadman Siddique</span>
+<span class="slash">/</span>
+<span class="descriptor">cognitive knowledge graphs</span>
+</div>
+<div class="top-actions"><a class="portfolio-return" href="../../index.html#projects">← All projects</a>
+<div class="menu-wrap">
+<button aria-controls="site-menu" aria-expanded="false" id="menu-toggle" type="button">Menu</button>
+<nav aria-label="Sections" class="site-menu" hidden="" id="site-menu">
+<a href="#video">Video</a><a href="#premise">Question</a><a href="#data">Corpus</a><a href="#annotation">Annotation</a><a href="#clustering">Clustering</a><a href="#atlas">Atlas</a><a href="#findings">Findings</a><a href="#application">Application</a><a href="#limits">Limitations</a>
+</nav>
+</div>
+<button aria-label="Switch to dark theme" id="theme-toggle" type="button">Theme</button>
+</div>
+</div>
+</header>
+<main><section class="cover wrap-wide">
+<div class="cover-meta">
+<h1>Decoding Feynman</h1>
+<p class="dek">A cognitive knowledge graph for physics reasoning and education.</p>
+<p class="cover-note">Accepted at the <a href="https://hai.stanford.edu/events/conference-on-physics-and-ai-pai26" rel="noopener" target="_blank">2026 Conference on Physics and AI (PAI26)</a>, hosted by the Center for Decoding the Universe at Stanford. Recipient of a travel grant from the American Physical Society (APS).</p>
+</div>
+<figure class="cover-figure" id="video">
+<video aria-label="Narrated video: Decoding Feynman" controls="" playsinline="" poster="img/poster.jpg" preload="none" src="video.mp4"></video>
+</figure>
+</section><section class="wrap-grid lede" id="essay"><aside class="margin-col"><div class="margin-note"><span class="label">Corpus</span><p>Feynman Lectures on Physics · three volumes · about 800 passages</p></div></aside><div class="content-col"><p class="opening">Physics is usually taught by topic: mechanics, waves, fields, heat and quantum theory. An expert physicist, however, moves between ways of thinking, and those moves cut across the topics. The same habit of pushing a parameter to an extreme, or of asking what stays unchanged, appears in every chapter of a good physics course.</p><p>Those habits are rarely written down as such. They live in how an expert explains, in the questions they ask before calculating, and in the analogies they use to carry an idea from one subject to another. This project asks whether they can be extracted from text, measured and taught.</p><p><strong>Decoding Feynman</strong> treats the Feynman Lectures on Physics as a corpus of expert reasoning. A retrieval-augmented annotation pipeline labels every sentence with a cognitive move type; the retained annotations are embedded with SPECTER2 and clustered with HDBSCAN; clusters that survive split-half replication are characterized from their own passages. The result is a cognitive knowledge graph of 50 reasoning clusters in eight groups, released as PhysCog, an interactive application.</p><p>This article walks through the question, the corpus, the annotation, the clustering, the atlas, the findings, the application and the limits, with the code and mathematics for each step.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/context.jpg" rel="noopener" target="_blank"><img alt="Five physics topics joined by arcs labeled with reasoning modes that cross them: limiting cases, symmetry, superposition, analogy and scale." decoding="async" loading="lazy" src="img/context.jpg"/></a><figcaption><span class="figure-number">Figure 01. </span>Topics, and the thinking between them. Reasoning modes such as limiting cases and symmetry cut across the usual subject boundaries.</figcaption></figure></div></section><section class="wrap-grid" id="premise"><aside class="margin-col"><div class="margin-note"><span class="label">Research question</span><p>Which reasoning moves are portable across physics, and which belong to one domain?</p></div></aside><div class="content-col"><h2>1. Thinking, not topics</h2><p>Every standard physics ontology is organized by subject. That organization says what physicists think about. It says little about how they think, which is what a student most needs to learn and what an AI system that models physics most often lacks.</p><p>I framed the work around four research questions:</p><ul>
+<li><strong>RQ1, annotation.</strong> Can reasoning moves be identified reliably, sentence by sentence, in an expert text?</li>
+<li><strong>RQ2, structure.</strong> Do the annotated moves form stable clusters, or does the structure dissolve under resampling?</li>
+<li><strong>RQ3, portability.</strong> Which clusters recur across physics subfields, and which are bound to one domain?</li>
+<li><strong>RQ4, use.</strong> Can the resulting structure be made navigable for learners and educators?</li>
+</ul><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/ta.jpg" rel="noopener" target="_blank"><img alt="Richard Feynman talking with a teaching assistant after a lecture in 1963, with Robert Leighton and Matthew Sands in the background." decoding="async" height="573" loading="lazy" src="img/ta.jpg" style="aspect-ratio:1574/573" width="1574"/></a><figcaption><span class="figure-number">Figure 02. </span>After the lecture on the dependence of amplitudes on time, April 29, 1963. Photographs by Tom Harvey, © California Institute of Technology.</figcaption></figure><p>The approach follows grounded theory. Categories emerge from systematic engagement with the text and are refined until they are stable, rather than being imposed from a curriculum.</p></div></section><section class="wrap-grid" id="data"><aside class="margin-col"><div class="margin-note"><span class="label">Unit of analysis</span><p>The explanatory unit: one self-contained step of reasoning, 50 to 200 words.</p></div></aside><div class="content-col"><h2>2. The corpus</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/corpus.jpg" rel="noopener" target="_blank"><img alt="Three volumes, 115 chapters, about 1,500 pages and about 800 passages, with a grid of bars where each bar is one explanatory unit." decoding="async" loading="lazy" src="img/corpus.jpg"/></a><figcaption><span class="figure-number">Figure 03. </span>The corpus: three volumes, 115 chapters and about 1,500 pages, split into about 800 explanatory units.</figcaption></figure><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/hall.jpg" rel="noopener" target="_blank"><img alt="Four views of the lecture hall blackboards at Caltech before and during a lecture." decoding="async" height="1056" loading="lazy" src="img/hall.jpg" style="aspect-ratio:1600/1056" width="1600"/></a><figcaption><span class="figure-number">Figure 04. </span>The lecture hall at Caltech, where the lectures were given between 1961 and 1963. Images: The Feynman Lectures Website, California Institute of Technology.</figcaption></figure><p>The corpus is the three volumes of the Feynman Lectures on Physics, delivered at Caltech between 1961 and 1963 and developed with Robert Leighton and Matthew Sands. The lectures are freely available to read online. The text is split into <strong>explanatory units</strong> of 50 to 200 words aligned to subsection boundaries, which yields about 800 passages.</p><p>Token-count chunking was avoided on purpose. Feynman tends to structure each paragraph as a self-contained step of reasoning, and cutting across that structure would split a single move between two chunks and make it harder to label.</p><p>Their value as a corpus is that they narrate the reasoning, not only the results.</p><div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Value</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Volumes</td><td>3</td><td>Mechanics, radiation and heat; electromagnetism and matter; quantum mechanics</td></tr>
+<tr><td>Chapters</td><td>115</td><td>All three volumes</td></tr>
+<tr><td>Pages</td><td>About 1,500</td><td>Print edition</td></tr>
+<tr><td>Passages</td><td>About 800</td><td>Explanatory units of 50 to 200 words</td></tr>
+<tr><td>Held-out validation set</td><td>150 passages</td><td>Cross-model agreement</td></tr>
+<tr><td>Move types</td><td>6</td><td>Sentence-level labels</td></tr>
+</tbody>
+</table></div></div></section><section class="wrap-grid" id="annotation"><aside class="margin-col"><div class="margin-note"><span class="label">Six move types</span><p>Vocabulary · Grammar · Question · Converse · Narrative · Architectural</p></div></aside><div class="content-col"><h2>3. Annotation</h2><h3>3.1 Six cognitive move types</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/moves.jpg" rel="noopener" target="_blank"><img alt="Six move types: vocabulary, grammar, question, converse, narrative and architectural, with narrative and architectural highlighted." decoding="async" loading="lazy" src="img/moves.jpg"/></a><figcaption><span class="figure-number">Figure 05. </span>The annotation scheme. Narrative moves reason through time; architectural moves build a spatial structure.</figcaption></figure><p>Every sentence is classified into one of six primitive move types:</p><div class="scroll"><table>
+<thead><tr><th>Move type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Vocabulary</td><td>Grounds a concept through behavior or analogy rather than formula</td></tr>
+<tr><td>Grammar</td><td>States an explicit reasoning rule, such as checking units or testing a limiting case</td></tr>
+<tr><td>Question</td><td>Poses a rhetorical question that opens the next step of reasoning</td></tr>
+<tr><td>Converse</td><td>Treats nature as a partner in a conversation</td></tr>
+<tr><td>Narrative</td><td>Causal, sequential reasoning through time, common in mechanics</td></tr>
+<tr><td>Architectural</td><td>Spatial, simultaneous reasoning that builds a geometric structure, common in optics and field theory</td></tr>
+</tbody>
+</table></div><p>The contrast between narrative and architectural moves suggests a hypothesis: students fluent in mechanics may struggle with optics less for mathematical reasons than because they apply temporal moves where spatial ones are required. The corpus suggests this; it has not been tested with learners.</p><h3>3.2 Retrieval-augmented annotation</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/pipeline.jpg" rel="noopener" target="_blank"><img alt="Pipeline from passage to vector store to top-k context to language model to sentence labels, with an illustrative sentence labeled as a grammar move." decoding="async" loading="lazy" src="img/pipeline.jpg"/></a><figcaption><span class="figure-number">Figure 06. </span>Retrieval-augmented annotation. The example sentence is written for the figure and is not quoted from the Lectures.</figcaption></figure><p>The corpus is indexed as a vector store. At annotation time each passage p is retrieved together with semantically similar passages, and the augmented context is passed to a language model (Claude) that labels every sentence s with a move type ŷ, a signal phrase φ and a confidence c:</p><div class="equation"><pre><code>(ŷ_s, φ_s, c_s) = LLM( s | p, top-k(p) )
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import anthropic, json
+
+client = anthropic.Anthropic()
+MOVES = ["VOCAB", "GRAMMAR", "QUESTION", "CONVERSE", "NARRATIVE", "ARCHITECTURAL"]
+
+def annotate(passage, store, k=4, model=MODEL_ID):
+    context = store.similar(passage, k=k)                 # retrieval for grounding
+    prompt = render_prompt(passage, context, MOVES)        # asks for one label per sentence
+    msg = client.messages.create(model=model, max_tokens=2000, temperature=0,
+                                 messages=[{"role": "user", "content": prompt}])
+    rows = json.loads(msg.content[0].text)
+    # rows: [{"sentence": ..., "move": ..., "signal_phrase": ..., "confidence": 0.0-1.0}, ...]
+    return rows
+</code></pre></div><p><em>(Simplified sketch; the store, prompt template and model identifier are placeholders.)</em></p><h3>3.3 Quality gates</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/gates.jpg" rel="noopener" target="_blank"><img alt="Two gates: a confidence threshold of 0.80 and a run-to-run disagreement limit of 0.30, beside a schematic grid of passages with removed ones marked." decoding="async" loading="lazy" src="img/gates.jpg"/></a><figcaption><span class="figure-number">Figure 07. </span>Quality gates. The grid is schematic; open circles mark labels or passages removed by a gate.</figcaption></figure><p>Two gates decide what is kept. Sentence labels below 0.80 confidence are discarded. Every passage is annotated twice at temperature 0, and passages whose two runs disagree on more than 30 percent of sentences are excluded. Agreement across models on a held-out set of 150 passages is the primary validation check.</p><div class="equation"><pre><code>keep(s)  ⟺  c_s ≥ 0.80
+
+  1
+ ─── Σ   1[ ŷ_s⁽¹⁾ ≠ ŷ_s⁽²⁾ ]  ≤  0.30
+ |p|  s∈p
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">def gated(passage, store):
+    run1, run2 = annotate(passage, store), annotate(passage, store)
+    disagree = sum(a["move"] != b["move"] for a, b in zip(run1, run2)) / len(run1)
+    if disagree &gt; 0.30:
+        return []                                          # unstable passage, excluded
+    return [r for r in run1 if r["confidence"] &gt;= 0.80]    # confident labels only
+</code></pre></div></div></section><section class="wrap-grid" id="clustering"><aside class="margin-col"><div class="margin-note"><span class="label">Density, not k</span><p>HDBSCAN does not need the number of clusters in advance, and it leaves sparse points as noise.</p></div></aside><div class="content-col"><h2>4. Clustering</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/clustering.jpg" rel="noopener" target="_blank"><img alt="A cloud of embedded annotations with dense clusters, one highlighted, a dashed core-distance circle and grey noise points, beside the cosine, core distance and mutual reachability formulas." decoding="async" loading="lazy" src="img/clustering.jpg"/></a><figcaption><span class="figure-number">Figure 08. </span>SPECTER2 embeddings clustered with HDBSCAN. Dense regions become clusters; sparse points are left as noise.</figcaption></figure><h3>4.1 Embedding</h3><p>Retained annotations are embedded with SPECTER2, and similarity between two annotations a and b is the cosine of their embeddings:</p><div class="equation"><pre><code>cos(e_a, e_b) = (e_a · e_b) / (‖e_a‖ ‖e_b‖)
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">from transformers import AutoTokenizer
+from adapters import AutoAdapterModel
+import torch
+
+tok = AutoTokenizer.from_pretrained("allenai/specter2_base")
+enc = AutoAdapterModel.from_pretrained("allenai/specter2_base")
+enc.load_adapter("allenai/specter2", source="hf", load_as="proximity", set_active=True)
+
+def embed(texts, batch=32):
+    out = []
+    for i in range(0, len(texts), batch):
+        x = tok(texts[i:i + batch], padding=True, truncation=True, max_length=512,
+                return_tensors="pt")
+        with torch.no_grad():
+            out.append(enc(**x).last_hidden_state[:, 0])   # [CLS] embedding
+    E = torch.cat(out)
+    return torch.nn.functional.normalize(E, dim=-1).numpy()
+</code></pre></div><h3>4.2 Density clustering with HDBSCAN</h3><p>HDBSCAN measures how dense the space is around each point with its core distance, the distance to its k-th nearest neighbour, and replaces raw distance with mutual reachability distance. Points in sparse regions are pushed apart, so dense regions separate cleanly into clusters and isolated points become noise.</p><div class="equation"><pre><code>core_k(a) = d( a, NN_k(a) )
+
+d_mreach(a, b) = max{ core_k(a), core_k(b), d(a, b) }
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">import hdbscan
+
+clusterer = hdbscan.HDBSCAN(min_cluster_size=MIN_SIZE, min_samples=K,
+                            metric="euclidean",              # on unit vectors, ranks like cosine
+                            cluster_selection_method="eom")
+labels = clusterer.fit_predict(E)                            # -1 = noise
+</code></pre></div><div class="explorable">
+<div class="explorable-head">
+<p class="kicker">Explorable figure</p>
+<h4>Mutual reachability</h4>
+</div>
+<div class="participation-layout">
+<div class="sliders" id="mr-controls">
+<label>Distance d(a, b) <output>1.00</output><input data-k="d" max="300" min="0" step="5" type="range" value="100"/></label>
+<label>Core distance of a <output>1.41</output><input data-k="ca" max="300" min="0" step="5" type="range" value="141"/></label>
+<label>Core distance of b <output>5.00</output><input data-k="cb" max="600" min="0" step="10" type="range" value="500"/></label>
+<button class="text-button" id="reset-mr" type="button">Reset</button>
+<p class="slider-note" id="mr-note">core(b) dominates: b sits in a sparse region</p>
+</div>
+<div class="participation-readout">
+<div aria-label="Mutual reachability relative to raw distance" class="participation-ring" id="mr-ring"></div>
+<strong id="mr-value">5.00</strong>
+<span>mutual reachability distance</span>
+<p class="capacity-note" id="mr-ratio">5.0 × the raw distance</p>
+</div>
+</div>
+</div><h3>4.3 Stability</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/stability.jpg" rel="noopener" target="_blank"><img alt="Two halves of the corpus with matching clusters joined by lines, one cluster that does not reappear shown in grey, the Jaccard formula and the number 50." decoding="async" loading="lazy" src="img/stability.jpg"/></a><figcaption><span class="figure-number">Figure 09. </span>Split-half replication. A cluster is kept only if it reappears in both halves of the corpus; 50 clusters pass.</figcaption></figure><p>The corpus is split in half and the pipeline is run on each half. A cluster is kept only if a matching cluster appears in the other half with a Jaccard similarity above 0.70. Fifty clusters pass, which makes the number an outcome of the data rather than a design choice.</p><div class="equation"><pre><code>                |C ∩ C′|
+J(C, C′)  =  ─────────  &gt;  0.70
+                |C ∪ C′|
+</code></pre></div><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">def jaccard(a: set, b: set) -&gt; float:
+    return len(a &amp; b) / len(a | b) if a | b else 0.0
+
+def stable_clusters(clusters_a, clusters_b, tau=0.70):
+    """clusters_*: list of sets of passage ids, one set per cluster"""
+    keep = []
+    for c in clusters_a:
+        best = max((jaccard(c, d) for d in clusters_b), default=0.0)
+        if best &gt; tau:
+            keep.append(c)
+    return keep
+</code></pre></div><div class="explorable">
+<div class="explorable-head">
+<p class="kicker">Explorable figure</p>
+<h4>Does a cluster replicate?</h4>
+</div>
+<div class="participation-layout">
+<div class="sliders" id="jac-controls">
+<label>Passages in half A <output>40</output><input data-k="a" max="80" min="5" step="1" type="range" value="40"/></label>
+<label>Passages in half B <output>36</output><input data-k="b" max="80" min="5" step="1" type="range" value="36"/></label>
+<label>Shared passages <output>32</output><input data-k="s" max="80" min="0" step="1" type="range" value="32"/></label>
+<button class="text-button" id="reset-jac" type="button">Reset</button>
+<p class="slider-note" id="jac-note">Union 44 passages</p>
+</div>
+<div class="participation-readout">
+<div aria-label="Jaccard similarity" class="participation-ring" id="jac-ring"></div>
+<strong id="jac-value">0.73</strong>
+<span>Jaccard similarity</span>
+<p class="capacity-note" id="jac-verdict">Above 0.70: kept</p>
+</div>
+</div>
+</div></div></section><section class="wrap-grid" id="characterization"><aside class="margin-col"><div class="margin-note"><span class="label">Grounding</span><p>Every description is synthesized from the cluster's own passages.</p></div></aside><div class="content-col"><h2>5. Describing a cluster</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/cluster.jpg" rel="noopener" target="_blank"><img alt="Member passages feeding a cluster card for limiting-case testing, with its grammar rule, signature vocabulary chips and a sketch of a curve approaching a limit." decoding="async" loading="lazy" src="img/cluster.jpg"/></a><figcaption><span class="figure-number">Figure 10. </span>A worked cluster: limiting-case testing, described from its member passages.</figcaption></figure><p>Each stable cluster is described by querying the retrieval system with the cluster's member passages and asking for a name, a list of signature vocabulary, a grammar rule and a characteristic question, all grounded in those passages. Cluster names are therefore descriptions synthesized from the text rather than labels chosen in advance.</p><p>For example, <strong>limiting-case testing</strong> has the grammar rule: before trusting a result, push a parameter to an extreme and require the answer to remain sensible. Its signature vocabulary includes phrases such as <em>in the limit</em>, <em>goes to zero</em>, <em>becomes very large</em>, <em>reduces to</em> and <em>recover</em>.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-python">SPEC = """These passages were grouped together by semantic similarity.
+Name the cognitive move that unifies them in 3 to 5 words.
+Give: signature vocabulary, one grammar rule, one characteristic question.
+Use only what is present in these passages."""
+
+def describe(cluster_ids, passages, store):
+    members = [passages[i] for i in cluster_ids]
+    context = store.similar_many(members, k=2)
+    return ask_json(SPEC, members + context,
+                    schema={"name": str, "vocabulary": list, "grammar_rule": str,
+                            "question": str})
+</code></pre></div><h3>5.1 One-page guides</h3><p>Each cluster also becomes a one-page guide: the big idea, the rule, the questions to ask, a small interactive check, and the same move applied across fields, from mechanics and optics to quantum mechanics and thermodynamics. A short checklist says when the move applies and when it does not.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/sheet_cons.jpg" rel="noopener" target="_blank"><img alt="A hand-drawn one-page guide to conservation law reasoning: big idea, rule, questions, an interactive check, and examples in mechanics, energy, electric charge and mass." decoding="async" height="1024" loading="lazy" src="img/sheet_cons.jpg" style="aspect-ratio:1536/1024" width="1536"/></a><figcaption><span class="figure-number">Figure 11. </span>One-page guide for conservation law reasoning.</figcaption></figure><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/sheet_sup.jpg" rel="noopener" target="_blank"><img alt="A hand-drawn one-page guide to superposition reasoning: big idea, rule, questions, an interactive wave sum, and examples in mechanics, optics, quantum mechanics and thermodynamics." decoding="async" height="1024" loading="lazy" src="img/sheet_sup.jpg" style="aspect-ratio:1536/1024" width="1536"/></a><figcaption><span class="figure-number">Figure 12. </span>One-page guide for superposition reasoning.</figcaption></figure></div></section><section class="wrap-grid" id="atlas"><aside class="margin-col"><div class="margin-note"><span class="label">Eight groups</span><p>The coarse level of the same HDBSCAN hierarchy that yields the 50 clusters.</p></div></aside><div class="content-col"><h2>6. The cognitive atlas</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/atlas.jpg" rel="noopener" target="_blank"><img alt="Fifty cluster nodes arranged in eight orbital groups, with the analogical bridges group in dark red." decoding="async" loading="lazy" src="img/atlas.jpg"/></a><figcaption><span class="figure-number">Figure 13. </span>The cognitive atlas: 50 clusters in eight groups.</figcaption></figure><p>The 50 clusters fall into eight groups, which are the coarse level of the same density hierarchy. Each group is a qualitatively distinct orientation toward a physical problem.</p><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/table.jpg" rel="noopener" target="_blank"><img alt="The full taxonomy table: 50 named clusters in eight columns A to H, each marked filled for portable or open for domain-bound." decoding="async" height="492" loading="lazy" src="img/table.jpg" style="aspect-ratio:2296/492" width="2296"/></a><figcaption><span class="figure-number">Figure 14. </span>The full taxonomy. Filled markers are portable; open markers are domain-bound.</figcaption></figure><div class="explorable">
+<div class="explorable-head split-head">
+<div>
+<p class="kicker">Explorable figure</p>
+<h4>The eight groups</h4>
+</div>
+<div aria-label="Choose a group" class="button-row" id="group-buttons" role="group"></div>
+</div>
+<div class="share-wrap">
+<div class="share-number" id="grp-number">3<small> clusters</small></div>
+<div aria-label="Share of the 50 clusters" class="share-bar" id="grp-bar"><span id="grp-fill" style="width:6%"></span></div>
+<div class="share-labels"><span><i></i> <b id="grp-name">Analogical bridges</b></span><span id="grp-share">6% of 50</span></div>
+<p class="metric-note" id="grp-note"></p>
+</div>
+</div><div class="scroll"><table>
+<thead><tr><th>Group</th><th>Clusters</th><th>Portable</th><th>Orientation</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>8</td><td>6</td><td>Causal and mechanical</td></tr>
+<tr><td>B</td><td>6</td><td>5</td><td>Symmetry and conservation</td></tr>
+<tr><td>C</td><td>7</td><td>5</td><td>Wave and interference</td></tr>
+<tr><td>D</td><td>6</td><td>6</td><td>Statistical and probabilistic</td></tr>
+<tr><td>E</td><td>7</td><td>3</td><td>Field and geometric</td></tr>
+<tr><td>F</td><td>8</td><td>2</td><td>Quantum-specific</td></tr>
+<tr><td>G</td><td>5</td><td>5</td><td>Scale and approximation</td></tr>
+<tr><td>H</td><td>3</td><td>3</td><td>Analogical bridges</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>50</strong></td><td><strong>35</strong></td><td></td></tr>
+</tbody>
+</table></div></div></section><section class="wrap-grid" id="findings"><aside class="margin-col"><div class="margin-note"><span class="label">Central finding</span><p>70 percent of the clusters recur across subfields.</p></div></aside><div class="content-col"><h2>7. Findings</h2><h3>7.1 Portability</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/portability.jpg" rel="noopener" target="_blank"><img alt="A grid of 50 squares, 35 filled as portable and 15 outlined in dark red as domain-bound, with rows for quantum (2 of 8 portable), scale and approximation (5 of 5) and analogical bridges (3 of 3)." decoding="async" loading="lazy" src="img/portability.jpg"/></a><figcaption><span class="figure-number">Figure 15. </span>Portability. Thirty-five clusters recur across subfields; fifteen are bound to one domain.</figcaption></figure><p>The central empirical result is the portability distribution. Thirty-five clusters (70 percent) recur across multiple physics subfields; fifteen (30 percent) are bound to one domain.</p><div class="equation"><pre><code>35 / 50 = 0.70  portable          15 / 50 = 0.30  domain-bound
+</code></pre></div><p>Portability is not spread evenly across groups. Quantum reasoning is predominantly domain-bound, with six of its eight clusters confined to quantum mechanics, which is consistent with quantum thinking requiring a distinct cognitive entry point. Three groups are entirely portable: statistical and probabilistic reasoning, scale and approximation (order-of-magnitude estimation, perturbation expansion, renormalization group, mean field and continuum limit), and the analogical bridges. Field and geometric reasoning is the next most domain-bound, with three of seven clusters portable.</p><h3>7.2 Analogical bridges</h3><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/graph.jpg" rel="noopener" target="_blank"><img alt="The force-directed bridge graph: 50 cluster nodes, with the three analogical bridge clusters connected to other groups by dashed edges." decoding="async" height="1685" loading="lazy" src="img/graph.jpg" style="aspect-ratio:1557/1685" width="1557"/></a><figcaption><span class="figure-number">Figure 16. </span>The bridge graph from PhysCog. Dashed edges are analogical bridges; dashed node outlines mark domain-bound clusters.</figcaption></figure><p>Three clusters do the work of transfer: <strong>mathematical analogy transfer</strong>, <strong>cross-domain isomorphism detection</strong> and <strong>limiting case as a bridge between theories</strong>. They have the highest out-degree in the bridge graph, with four to seven connections each, which makes them the connective structure of physics fluency.</p><div class="equation"><pre><code>deg⁺(h) ∈ [4, 7],     h ∈ H
+</code></pre></div></div></section><section class="wrap-grid" id="application"><aside class="margin-col"><div class="margin-note"><span class="label">PhysCog</span><p>Built with D3.js and the Anthropic API.</p></div></aside><div class="content-col"><h2>8. The application</h2><figure class="plate"><a aria-label="Open full-size illustration" class="figure-image" href="img/app.jpg" rel="noopener" target="_blank"><img alt="PhysCog interface: the cognitive atlas graph on the left, group filters A to H at the top, and the detail panel for superposition reasoning on the right with its grammar rule, signature vocabulary and characteristic questions." decoding="async" height="1417" loading="lazy" src="img/app.jpg" style="aspect-ratio:2576/1417" width="2576"/></a><figcaption><span class="figure-number">Figure 17. </span>PhysCog with superposition reasoning selected. Screenshots in this section are shown in grayscale with the interface inverted to a light theme.</figcaption></figure><p>The atlas ships as <strong>PhysCog</strong>, an interactive cognitive knowledge graph. A force-directed layout places the 50 clusters by group, with analogical bridges drawn as dashed lines; filters at the top show one group at a time or only the portable clusters. Selecting a cluster opens a detail panel with four tabs: context, problems, thinking and bridges. The context tab gives the grammar rule, signature vocabulary and characteristic questions.</p><figure class="plate"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a aria-label="Open full-size illustration" class="figure-image" href="img/problems.jpg" rel="noopener" target="_blank"><img alt="The problems tab for superposition reasoning, with interference, Fourier and quantum problems." decoding="async" height="1547" loading="lazy" src="img/problems.jpg" style="aspect-ratio:905/1547" width="905"/></a><a aria-label="Open full-size illustration" class="figure-image" href="img/thinking.jpg" rel="noopener" target="_blank"><img alt="The thinking tab for superposition reasoning, with a five-step protocol and an activation question." decoding="async" height="1680" loading="lazy" src="img/thinking.jpg" style="aspect-ratio:890/1680" width="890"/></a></div><figcaption><span class="figure-number">Figure 18. </span>The problems and thinking tabs for superposition reasoning.</figcaption></figure><p>The problems tab offers problems from several fields for the selected cluster; choosing one generates a guided solution approach framed around that cluster's grammar. The thinking tab gives a five-step protocol and a question that activates the mode. For superposition reasoning, the question is whether the problem can be written as a sum of simpler solutions.</p><div class="code source-snippet"><button class="cp" type="button">Copy</button><pre><code class="language-javascript">const sim = d3.forceSimulation(clusters)
+  .force("orbit", d3.forceRadial(d =&gt; 70, d =&gt; groupCentre[d.group].x,
+                                          d =&gt; groupCentre[d.group].y))
+  .force("collide", d3.forceCollide(14))
+  .force("bridge", d3.forceLink(bridges).id(d =&gt; d.id).strength(0.02));
+
+node.on("click", (event, d) =&gt; openPanel({
+  name: d.name, grammar: d.grammar_rule, vocabulary: d.vocabulary,
+  questions: d.questions, problems: d.problems
+}));
+</code></pre></div></div></section><section class="wrap-grid" id="limits"><aside class="margin-col"><div class="margin-note"><span class="label">Scope</span><p>One expert, one corpus, a descriptive map.</p></div></aside><div class="content-col"><h2>9. Limitations</h2><p>The atlas describes how one expert explained physics in one set of lectures. Portability is measured across the subfields of that corpus, not across physics as practiced, and other teachers or texts may yield a different map. Sentence labels come from a language model; the confidence gate, the two-run agreement check and the held-out cross-model comparison reduce but do not remove annotation error.</p><p>The 50 clusters are stable under split-half replication, which shows that the structure is in the data, not that it is the only reasonable structure. The narrative and architectural contrast is a hypothesis suggested by the corpus and has not been tested with students. The application is a tool for navigation and practice; it does not assess learners, and claims about learning gains would require a study with them. Passages from the Lectures are used for analysis and are not reproduced in this article.</p></div></section></main>
+<div class="portfolio-end"><a href="../../index.html#projects">← Return to all projects</a></div></body>
+</html>
